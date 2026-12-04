@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<script>
+(function() {
+  const SUPABASE_API = "https://gtfltbbmsxclqtcdvetq.supabase.co/functions/v1/bot";
+  const origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    if (typeof input === "string" && input.startsWith("/api/")) {
+      input = SUPABASE_API + input;
+    } else if (input instanceof Request && new URL(input.url).pathname.startsWith("/api/")) {
+      const u = new URL(input.url);
+      input = new Request(SUPABASE_API + u.pathname + u.search, input);
+    }
+    return origFetch.call(this, input, init);
+  };
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0M2RkYzEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3MThiZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+PHRleHQgeD0iNTAiIHk9IjY4IiBmb250LXNpemU9IjU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDYxMTFmIj7wn46TPC90ZXh0Pjwvc3ZnPg==">
+<script>(function(){try{var t=localStorage.getItem("af-theme");if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark"}})();</script>
+<title>پنل مدیریت اپلای فلای | ApplyFly</title>
+<style>
+:root{--bg:#070b16;--p:#0f1729;--p2:#141f38;--line:#1f2c4a;--t:#eef2ff;--m:#929cb4;--a:#43ddc1;--b:#718bff;--r:#ff7183;--y:#ffc95c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 80% -10%,#1c2f57 0%,transparent 55%),var(--bg);color:var(--t);font-family:Tahoma,Arial,sans-serif}
+.page{display:none}
+.page.show{display:block}
+.app{min-height:100vh;display:flex}
+.side{width:252px;position:fixed;right:0;top:0;bottom:0;background:linear-gradient(180deg,#0c1526,#0d1a33);border-left:1px solid var(--line);padding:22px 15px;z-index:5}
+.brand{display:flex;gap:11px;align-items:center;padding:8px 10px 26px}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));font-size:22px}
+.brand small,.muted{color:var(--m);font-size:12px}
+.brand small{display:block;margin-top:5px}
+.nav{display:grid;gap:6px}
+.nav button,.btn{border:1px solid transparent;border-radius:11px;padding:12px 13px;background:transparent;color:var(--m);font:inherit;cursor:pointer;text-align:right}
+.nav button{display:flex;gap:11px;width:100%}
+.nav button:hover,.nav button.on{background:#1a2945;color:var(--t)}
+.nav button.on{box-shadow:inset -3px 0 var(--a)}
+.foot{position:absolute;bottom:22px;right:15px;left:15px;border-top:1px solid var(--line);padding-top:15px;color:var(--m);font-size:11px}
+.live{color:#6de0b0;margin-top:8px}
+.live::before{content:' ';display:inline-block;background:#48d597;width:7px;height:7px;border-radius:50%;margin-left:6px;box-shadow:0 0 10px #48d597}
+main{margin-right:252px;width:calc(100% - 252px);max-width:1450px;padding:28px 34px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.head h1{font-size:23px;margin:0 0 7px}
+.head p{margin:0;color:var(--m);font-size:12px}
+.role{font-size:11px;padding:4px 10px;border-radius:20px;background:#173b35;color:#6de0b0}
+.role.owner{background:#3a2a12;color:#ffd27a}
+.avatar{height:40px;width:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ee8aca,#6577ff);font-weight:bold}
+.card{background:linear-gradient(145deg,#131f37,#0e1830);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 20px 55px #00000055}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:linear-gradient(145deg,#141f35,#0f1729);border:1px solid var(--line);border-radius:16px;padding:19px}
+.stat .label{color:var(--m);font-size:12px}
+.stat .num{font-size:28px;font-weight:bold;margin:13px 0}
+.icon{float:left;font-size:22px;background:#243452;border-radius:12px;padding:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.section{margin-top:16px}
+.card h2{font-size:16px;margin:0 0 16px}
+.rows .row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #1e2d47;font-size:13px}
+.rows .row:last-child{border:0}
+.badge{font-size:11px;padding:5px 9px;border-radius:20px;background:#173b35;color:#6de0b0}
+.badge.bad{background:#3b1a20;color:#ff8b96}
+.badge.warn{background:#3a2f12;color:#ffcf6b}
+.badge.info{background:#152a45;color:#8ec1ff}
+.badge.pip{background:#2b3f6d;color:#dbe7ff;padding:3px 8px;font-size:11px}
+/* 🧼 پولیش: اسکرول‌بار، فوکوس، انتخابِ متن */
+:root{scrollbar-color:#2a3a5e #0b1224;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#25334f;border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#31456b;background-clip:padding-box}
+:focus-visible{outline:2px solid #7c9cff;outline-offset:2px;border-radius:8px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #7c9cff;outline-offset:2px}
+::selection{background:#3b5bd6;color:#fff}
+input,select,textarea{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: no-preference){.page.show{animation:pageIn .22s ease}}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.warn{background:#463a1c;color:#ffd779}
+.danger{background:#44232d;color:#ff96a3}
+.form{display:grid;gap:12px}
+.form label{font-size:12px;color:var(--m)}
+input,textarea,select{font:inherit;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0c1527;color:var(--t)}
+textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{background:var(--p2);border-color:var(--line);color:var(--t);text-align:center}
+.btn:hover{border-color:#5d75a7}
+.btn.primary{background:linear-gradient(135deg,var(--b),#9975ee);border:0}
+.btn.ghost{background:transparent}
+.btn.danger{color:#ff9ba7;border-color:#713545;background:#321d2a}
+.toolbar{display:flex;gap:9px;margin-bottom:14px}
+.search{max-width:310px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{text-align:right;padding:14px 8px;border-bottom:1px solid var(--line);font-size:12px}
+.table th{font-size:11px;color:var(--m);font-weight:normal}
+.empty{text-align:center;color:var(--m);padding:45px 15px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:8px}
+.bars .bar{flex:1;background:linear-gradient(180deg,var(--a),#2d8bff);border-radius:5px 5px 0 0;min-height:4px;position:relative}
+.bars .bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--m)}
+.bars .bx{font-size:10px;color:var(--m);text-align:center}
+.sections .srow{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1e2d47}
+.sections .srow:last-child{border:0}
+.sections .sname{font-size:13px}
+.sections .sbar{height:6px;background:#20304f;border-radius:6px;overflow:hidden;margin-top:6px}
+.sections .sbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:6px}
+.contractView p{margin:7px 0}
+.toast{position:fixed;left:22px;bottom:22px;padding:13px 17px;border:1px solid #526da5;background:#203451;border-radius:11px;display:none;z-index:10;max-width:360px;font-size:12px}
+.mobile{display:none}
+@media(max-width:900px){.side{transform:translateX(100%);transition:.2s}.side.open{transform:none}main{width:100%;margin:0;padding:20px}.mobile{display:inline-block}.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{gap:8px}.card{padding:14px}.num{font-size:23px}.two{grid-template-columns:1fr}}
+
+.content-tree{display:grid;gap:4px;max-height:520px;overflow-y:auto;padding:4px 0;direction:ltr;text-align:right}
+.tree-header{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13px;cursor:pointer;border-radius:8px;text-align:right}
+.tree-header:hover,.tree-leaf:hover{background:#1a2945}
+.tree-header .toggle{font-size:10px;color:var(--m);width:14px;text-align:center;flex:0 0 14px}
+.tree-header .key{color:var(--m);font-size:11px;margin-right:auto}
+.tree-children{padding-right:22px;display:none}
+.tree-children.open{display:block}
+.tree-leaf{padding:7px 12px 7px 30px;font-size:12.5px;display:flex;align-items:center;gap:8px;border-radius:6px;cursor:pointer;text-align:right}
+.tree-leaf .lkey{color:var(--m);font-size:11px;min-width:50px;flex-shrink:0}
+.tree-leaf .lval{color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:250px}
+.content-editor .field{margin-bottom:10px}
+.content-editor .field label{display:block;font-size:11px;color:var(--m);margin-bottom:4px}
+.content-editor .field input,.content-editor .field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0c1527;color:var(--t);font:inherit;font-size:13px;box-sizing:border-box}
+.content-editor .field textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.del-btn{background:transparent;color:#ff7183;border:0;cursor:pointer;font-size:12px;padding:2px 6px;border-radius:6px;opacity:0;margin-right:auto}
+.tree-header:hover .del-btn,.tree-leaf:hover .del-btn{opacity:1}
+.del-btn:hover{background:#3a1d28}
+
+
+.content-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.content-heading h2{margin-bottom:7px}
+.content-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.content-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.1fr);gap:16px;margin-top:16px;align-items:start}
+.content-layout>*,.cols>*,.grid>*{min-width:0}
+.tree-header{min-width:0}
+.tree-header>span:not(.toggle):not(.key){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
+.tree-header .key{flex:0 1 auto;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree-leaf{min-width:0}
+.tree-leaf .lkey{max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree-leaf .lval{min-width:0;flex:1 1 auto}
+#contentHint,.content-pane .empty,.audit-item{overflow-wrap:anywhere;word-break:break-word}
+.content-pane{min-width:0}
+.content-pane-title{font-size:12px;color:var(--m);margin-bottom:8px}
+.content-note{color:var(--m);font-size:12px;line-height:1.9;background:#0c1527;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.content-tree{direction:rtl;text-align:right;background:#0b1425;border:1px solid var(--line);border-radius:12px;padding:7px;min-height:280px;max-height:640px;overflow:auto}
+.tree-node{min-width:0}
+.tree-header{user-select:none}
+.tree-header .edit-tree-btn{background:transparent;color:var(--a);border:0;cursor:pointer;font-size:12px;padding:2px 6px;border-radius:6px;opacity:0}
+.tree-header:hover .edit-tree-btn{opacity:1}
+.edit-tree-btn:hover{background:#18364a}
+.tree-leaf{min-width:0}
+.tree-leaf .lval{flex:1;min-width:0}
+.content-editor{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b1425}
+.content-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.content-editor-head b{font-size:13px;word-break:break-word}
+.content-editor-head .btn{padding:6px 9px;font-size:11px}
+.content-editor .field{margin-bottom:11px}
+.content-editor .field label{display:block;font-size:11px;color:var(--m);margin-bottom:5px}
+.content-editor .field input,.content-editor .field textarea,.content-editor .field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0c1527;color:var(--t);font:inherit;font-size:13px;box-sizing:border-box}
+.content-editor .field textarea{min-height:110px;resize:vertical;line-height:1.8}
+.content-editor .field input[type=number]{direction:ltr;text-align:left}
+.content-editor .editor-hint{font-size:11px;color:var(--m);line-height:1.8;margin:0 0 12px}
+.content-editor .editor-buttons{display:flex;gap:8px;margin-top:14px}
+.content-editor .editor-buttons .btn{flex:1}
+.content-new{margin-bottom:12px}
+.content-new h3{font-size:14px;margin:0 0 12px}
+.media-box{margin-top:13px;padding:12px;border:1px dashed #41658e;border-radius:10px;background:#101d35}
+.media-box h4{font-size:12px;margin:0 0 9px}
+.media-box .muted{line-height:1.8;display:block;margin-bottom:9px}
+.media-box input[type=file]{font-size:11px;padding:8px}
+.media-box .btn{margin-top:9px;width:100%}
+.array-empty{padding:10px;border:1px dashed var(--line);border-radius:8px;color:var(--m);font-size:12px;margin-bottom:10px}
+@media(max-width:900px){.content-layout{grid-template-columns:1fr}.content-tree{max-height:430px}}
+
+/* ===== 🌳 ویرایشگر درختیِ مرحله‌به‌مرحله ===== */
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 6px;font-size:12.5px}
+.crumb button{background:var(--p2);border:1px solid var(--line);color:var(--t);border-radius:9px;padding:5px 11px;font:inherit;cursor:pointer;font-size:12px}
+.crumb button:hover{border-color:var(--b);color:var(--b)}
+.crumb .sep{color:var(--m)}
+.crumb .cur{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 16%,var(--p2)),var(--p2));border-color:color-mix(in srgb,var(--a) 45%,var(--line));border-radius:9px;padding:5px 11px;font-weight:600}
+.dir-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.dir-head b{font-size:15px}
+.dir-head p{margin:4px 0 0}
+.dir-list{display:grid;gap:8px}
+.dir-row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--t);transition:.16s}
+.dir-row:hover{border-color:color-mix(in srgb,var(--b) 55%,var(--line));background:var(--p2);transform:translateY(-1px)}
+.dir-row .dir-ico{font-size:20px;flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--p2);border:1px solid var(--line)}
+.dir-row .dir-body{flex:1;min-width:0}
+.dir-row .dir-body b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-row .dir-body small{display:block;color:var(--m);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-row .dir-tag{font-size:10.5px;color:var(--a);background:color-mix(in srgb,var(--a) 13%,transparent);border-radius:20px;padding:3px 10px;flex:0 0 auto}
+.dir-row .dir-tag:empty{display:none}
+.dir-row .dir-go{color:var(--m);font-size:18px;flex:0 0 auto}
+.dir-row .dir-del{background:transparent;border:0;color:#ff9fab;font-size:14px;cursor:pointer;padding:6px;border-radius:8px;flex:0 0 auto;opacity:.55}
+.dir-row .dir-del:hover{opacity:1;background:rgba(255,113,131,.12)}
+.dir-row.scalar .dir-go{display:none}
+.dir-row .dir-mini{background:var(--p2);border:1px solid var(--line);color:var(--b);border-radius:9px;padding:5px 11px;font:inherit;font-size:11.5px;cursor:pointer;flex:0 0 auto;opacity:.85}
+.dir-row:hover .dir-mini{opacity:1}
+.dir-row.media-row .g-thumb{flex:0 0 56px;width:56px;height:56px;border-radius:10px;overflow:hidden;position:relative;display:grid;place-items:center;background:#0b1425;border:1px solid var(--line);font-size:24px}
+.dir-row.media-row .g-thumb img,.dir-row.media-row .g-thumb video{width:100%;height:100%;object-fit:cover}
+.dir-row.media-row .g-thumb .g-kind{position:absolute;bottom:2px;inset-inline-start:2px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;border-radius:6px;padding:1px 5px}
+:root[data-theme="light"] .dir-row.media-row .g-thumb{background:#eef2fb}
+#contentEditView .content-editor-head{display:flex;align-items:center;gap:10px;margin:14px 0 10px;flex-wrap:wrap}
+#contentEditView .content-editor-head b{flex:1;min-width:0;font-size:14.5px;line-height:1.6}
+.danger{color:#ff9fab !important;border-color:rgba(255,113,131,.4) !important}
+/* 🖼 آلبوم رسانه‌ها در پنل */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.g-item{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b1425;display:flex;flex-direction:column}
+:root[data-theme="light"] .g-item{background:#eef2fb}
+.g-media{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.g-media img,.g-media video{width:100%;height:100%;object-fit:cover;display:block}
+.g-media .g-file{font-size:34px}
+.g-cap{font-size:10.5px;color:var(--t);background:var(--p2);padding:6px 8px;line-height:1.6;word-break:break-word;max-height:58px;overflow:auto;border-top:1px solid var(--line)}
+.g-cap-empty{color:var(--m);font-style:italic}
+.g-kind{position:absolute;top:5px;inset-inline-start:5px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;border-radius:8px;padding:2px 7px;z-index:2}
+.g-foot{display:flex;gap:6px;padding:6px;background:var(--p2);border-top:1px solid var(--line)}
+.g-btn{flex:1;border:1px solid var(--line);background:var(--p);color:var(--t);border-radius:8px;padding:8px 4px;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
+.g-btn:hover{border-color:var(--b)}
+.g-btn.g-del{color:#ff9fab;border-color:rgba(255,113,131,.4)}
+.g-btn.g-del:hover{background:rgba(255,113,131,.14)}
+.media-upload-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;min-width:0}
+.media-upload-row .up-btn{width:auto;margin:0;white-space:nowrap}
+.media-caption{flex:1;min-width:140px;width:100%;background:var(--p2);border:1px solid var(--line);border-radius:10px;color:var(--t);padding:10px 12px;font:inherit;font-size:13px;line-height:1.9;resize:vertical;min-height:96px}
+.media-type{background:var(--p2);border:1px solid var(--line);border-radius:10px;color:var(--t);padding:10px;font:inherit;font-size:12px}
+.uploading-dim{opacity:.5;pointer-events:none}
+/* 🖼 فرم آپلود رسانه (انتخاب فایل → کپشن → ذخیره) */
+.media-upload-form{display:grid;gap:9px;margin-top:4px;grid-template-columns:minmax(0,1fr)}
+.media-upload-form .media-caption{width:100%;flex:none}
+.media-fileinfo{font-size:12px;color:var(--m);align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.media-upload-form .up-btn{width:auto;margin:0;white-space:nowrap}
+.media-upload-form .media-upload-row{margin-top:0}
+.media-upload-form .btn{width:auto;margin:0}
+#contentMediaSaveBtn{flex:1 1 auto}
+#contentMediaSaveBtn[disabled]{opacity:.45;cursor:not-allowed}
+
+
+.content-page-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.content-page-top h2{margin:10px 0 7px}
+.content-page-top p{margin:0;line-height:1.9}
+.content-page-top .btn{white-space:nowrap}
+.content-section-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.content-section-card{display:flex;align-items:center;gap:12px;width:100%;padding:16px;text-align:right;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#131f37,#0e1830);color:var(--t);cursor:pointer;font:inherit;transition:.18s}
+.content-section-card:hover{border-color:#5d75a7;background:#172844;transform:translateY(-1px)}
+.content-section-card .section-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#203452;font-size:22px;flex:0 0 42px}
+.content-section-card .section-copy{min-width:0;flex:1}
+.content-section-card .section-copy b{display:block;font-size:13px;margin-bottom:5px}
+.content-section-card .section-copy small{display:block;color:var(--m);font-size:11px;line-height:1.8}
+.content-section-card .section-count{color:var(--a);font-size:12px;white-space:nowrap}
+.content-section-card .section-arrow{color:var(--m);font-size:18px}
+.content-subnav{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.content-subnav .btn{white-space:nowrap;padding:8px 10px;font-size:11px}
+.content-subnav-copy{min-width:0;flex:1}
+.content-subnav-copy h3{font-size:15px;margin:0 0 5px}
+.content-subnav-copy p{font-size:11px;color:var(--m);margin:0;line-height:1.8}
+.content-subnav .primary{flex:0 0 auto}
+@media(max-width:560px){.content-section-cards{grid-template-columns:1fr}.content-page-top{display:block}.content-page-top .content-actions{margin-top:12px}.content-subnav{align-items:flex-start;flex-wrap:wrap}.content-subnav-copy{order:-1;flex-basis:calc(100% - 0px)}}
+
+/* ====== ✨ لایه‌ی ارتقای ظاهر (فونت، تم روشن، اسکلتون، انیمیشن، دسترس‌پذیری) ====== */
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-var.woff2') format('woff2-variations');}
+:root{
+  --font:'Vazirmatn','Segoe UI',Tahoma,Arial,sans-serif;
+  --r-lg:18px;--r-md:12px;--sp:14px;
+  --sh:0 18px 46px rgba(2,6,23,.42);
+  --sk:#1a2740;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f4f6fb;--p:#ffffff;--p2:#f2f5fc;--line:#dfe5f2;--t:#131a2b;--m:#5b6883;
+  --a:#0d9488;--b:#4f46e5;--r:#dc2626;--y:#b45309;--sk:#e8edf8;color-scheme:light;
+  --sh:0 16px 40px rgba(23,37,84,.10);
+}
+:root[data-theme="light"] body{background:radial-gradient(120% 60% at 80% -10%,#dfe7ff 0%,transparent 55%),var(--bg)}
+:root[data-theme="light"] .side{background:linear-gradient(180deg,#ffffff,#f6f8ff);border-left-color:var(--line)}
+:root[data-theme="light"] .card,:root[data-theme="light"] .stat{background:linear-gradient(145deg,#ffffff,#f7f9ff);border-color:var(--line);box-shadow:var(--sh)}
+:root[data-theme="light"] input,:root[data-theme="light"] textarea,:root[data-theme="light"] select{background:#fff;color:var(--t)}
+:root[data-theme="light"] .nav button:hover,:root[data-theme="light"] .nav button.on{background:#eaf0ff}
+:root[data-theme="light"] .badge{background:#e6f6ef;color:#0f766e}
+:root[data-theme="light"] .warn{background:#fdf3d8;color:#92400e}
+:root[data-theme="light"] .danger{background:#fde7e9;color:#9f1239}
+:root[data-theme="light"] .table th,:root[data-theme="light"] .table td{border-bottom-color:var(--line)}
+:root[data-theme="light"] .rows .row{border-bottom-color:var(--line)}
+:root[data-theme="light"] .bars .bar{background:linear-gradient(180deg,var(--a),#2563eb)}
+:root[data-theme="light"] .foot{border-top-color:var(--line)}
+:root[data-theme="light"] .icon{background:#eef2fb}
+body{font-family:var(--font);font-size:14.5px;line-height:1.85;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:0;font-weight:800}
+.head p{font-size:13px}
+.brand small,.muted{font-size:12.5px}
+.card{border-radius:var(--r-lg);box-shadow:var(--sh);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{border-color:color-mix(in srgb,var(--line) 40%,var(--b))}
+.stat{border-radius:var(--r-lg)}
+.stat .num{font-variant-numeric:tabular-nums;font-feature-settings:'ss01';letter-spacing:-.4px;font-size:30px}
+.btn{border-radius:var(--r-md);font-weight:600;transition:transform .14s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.primary{box-shadow:0 10px 26px rgba(80,80,220,.28)}
+.nav button{border-radius:var(--r-md);transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.nav button.on{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--a) 12%,transparent))}
+input:focus,textarea:focus,select:focus,.btn:focus-visible{outline:2px solid color-mix(in srgb,var(--b) 70%,transparent);outline-offset:2px}
+.table th,.table td{font-size:13px;font-variant-numeric:tabular-nums;padding:12px 10px}
+.table tbody tr{transition:background .16s ease}
+.table tbody tr:hover{background:color-mix(in srgb,var(--p2) 70%,transparent)}
+.badge{font-variant-numeric:tabular-nums}
+.side{box-shadow:none;backdrop-filter:blur(4px)}
+@media(min-width:901px){.side{box-shadow:0 0 60px rgba(0,0,0,.28)}}
+.scrim{position:fixed;inset:0;background:rgba(3,7,18,.55);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:4}
+.scrim.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(3,7,18,.55);z-index:12;padding:18px}
+.modal.on{display:grid;animation:fadeIn .16s ease}
+.modal .box{width:min(560px,100%);max-height:82vh;overflow:auto;background:linear-gradient(145deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh);animation:pop .18s ease}
+.sk{position:relative;overflow:hidden;background:var(--sk);border-radius:10px;min-height:14px}
+.sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);animation:shimmer 1.1s infinite}
+.sk-line{height:12px;margin:9px 0}
+.sk-row{display:grid;gap:8px;margin:10px 0}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes live{0%,100%{box-shadow:0 0 0 0 rgba(72,213,151,.55)}70%{box-shadow:0 0 0 8px rgba(72,213,151,0)}}
+.page.show{animation:rise .26s ease both}
+.live::before{animation:live 2.2s infinite}
+.toast{animation:pop .18s ease}
+.bars .bar{transition:height .5s cubic-bezier(.22,1,.36,1)}
+.bars .bar:hover{filter:brightness(1.18)}
+.chart-tip{position:fixed;z-index:20;display:none;background:#0b1220;border:1px solid var(--line);color:var(--t);padding:6px 9px;border-radius:8px;font-size:12px;pointer-events:none;box-shadow:var(--sh)}
+:root[data-theme="light"] .chart-tip{background:#fff}
+.pager{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--m)}
+.pager .pg{display:flex;gap:6px}
+.mini{border:1px solid var(--line);background:var(--p2);border-radius:9px;padding:6px 10px;font-size:12px;color:var(--t);cursor:pointer;font:inherit;font-size:12px}
+.mini[disabled]{opacity:.45;cursor:not-allowed}
+.chk{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;margin:8px 0;line-height:1.9}
+.chk input{width:auto;margin:0}
+.audit-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.audit-item:last-child{border:0}
+.audit-item small{color:var(--m);font-size:11.5px;display:block}
+.prog{height:8px;border-radius:8px;background:var(--sk);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0%;transition:width .45s ease}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px;background:#64748b}
+.dot.ok{background:#22c55e}.dot.warn{background:#f59e0b}.dot.bad{background:#ef4444}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+@media (max-width:900px){.scrim.on+.side,.side.open{box-shadow:0 0 90px rgba(0,0,0,.5)}}
+@media print{.side,.head .btn{display:none !important}main{margin:0;width:100%}}
+/* 🌗 تعویضِ نرمِ تم (کلاسِ موقت فقط هنگام عوض‌شدن اضافه می‌شود) */
+.theme-anim,.theme-anim *,.theme-anim *::before,.theme-anim *::after{
+  transition:background-color .38s ease,border-color .38s ease,color .38s ease,box-shadow .38s ease,fill .38s ease,background-image .38s ease !important}
+/* ☀️ در تمِ روشن، بلوک‌های با رنگِ هاردکدِ تیره هم هماهنگ می‌شوند */
+:root[data-theme="light"] [style*="0b1425"]{background:#f6f8ff !important;border-color:#dbe3f5 !important;color:#0f172a !important}
+:root[data-theme="light"] [style*="102d49"]{background:linear-gradient(135deg,#eef4ff,#e9f7f0) !important;border-color:#bcd4f7 !important}
+:root[data-theme="light"] [style*="173b35"]{background:#e6f6ef !important;color:#0f766e !important}
+:root[data-theme="light"] [style*="3a2a12"]{background:linear-gradient(145deg,#fff8e8,#fffdf5) !important;border-color:#f0cf87 !important;color:#7a4a08 !important}
+:root[data-theme="light"] [style*="475569"]{background:#cbd5e1 !important}
+:root[data-theme="light"] [style*="2d8bf6"]{border-color:#7fb1ff !important}
+:root[data-theme="light"] [style*="101d32"]{background:#f1f5ff !important;border-color:#dfe5f2 !important;color:#131a2b !important}
+:root[data-theme="light"] [style*="1e2d47"]{border-color:#dbe3f5 !important}
+:root[data-theme="light"] [style*="20b486"]{background:#0d9488 !important}
+:root[data-theme="light"] .modal.on .box{background:linear-gradient(145deg,#ffffff,#f7f9ff) !important}
+:root[data-theme="light"] .toast{background:#fff;color:#131a2b;border:1px solid #dfe5f2;box-shadow:0 14px 34px rgba(23,37,84,.18) !important}
+/* ☀️ تکمیلِ تمِ روشن: کلاس‌هایی که رنگِ تیره‌ی هاردکد داشتند و در تمِ روشن هم تیره/ناخوانا می‌ماندند */
+:root[data-theme="light"] .content-note{background:#f6f8ff}
+:root[data-theme="light"] .content-tree{background:#f6f8ff}
+:root[data-theme="light"] .content-editor{background:#f6f8ff}
+:root[data-theme="light"] .content-section-card{background:linear-gradient(145deg,#ffffff,#f3f6fd);border-color:#dfe5f2}
+:root[data-theme="light"] .content-section-card:hover{background:#eef3ff;border-color:#b9cdf0}
+:root[data-theme="light"] .content-section-card .section-icon{background:#e7edfb}
+:root[data-theme="light"] .media-box{background:#f2f6ff;border-color:#a9c2e8}
+:root[data-theme="light"] .tree-header:hover,:root[data-theme="light"] .tree-leaf:hover{background:#eaf0ff}
+:root[data-theme="light"] .edit-tree-btn:hover{background:#dcecff}
+:root[data-theme="light"] .del-btn:hover{background:#fde7e9}
+:root[data-theme="light"] .sections .srow{border-bottom-color:var(--line)}
+:root[data-theme="light"] .sections .sbar{background:#e2e8f5}
+/* 🏷 بج‌ها در تمِ روشن رنگِ خودشان را پس می‌گیرند (قبلاً همه — حتی «بلاک» — سبز می‌شدند) */
+:root[data-theme="light"] .badge.bad{background:#fde7e9;color:#9f1239}
+:root[data-theme="light"] .badge.info{background:#e7efff;color:#1d4ed8}
+:root[data-theme="light"] .badge.pip{background:#e7efff;color:#1d4ed8}
+:root[data-theme="light"] .role{background:#e6f6ef;color:#0f766e}
+:root[data-theme="light"] .role.owner{background:#fdf3d8;color:#92400e}
+:root[data-theme="light"]{scrollbar-color:#b6c2da #eef1f8}
+:root[data-theme="light"] ::-webkit-scrollbar-thumb{background:#c3cee2;border:2px solid transparent;background-clip:padding-box}
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:#a9b7d4;background-clip:padding-box}
+/* 📱 موبایل‌تر */
+html{-webkit-text-size-adjust:100%}
+@media(max-width:700px){
+  main{padding:12px}
+  .head h1{font-size:18px}
+  #sub{font-size:12px}
+  #userTable{overflow-x:auto}
+  .table{min-width:620px;font-size:12.5px}
+  .toolbar{flex-wrap:wrap}
+  .nav button{padding:9px 10px;font-size:12.5px}
+  .stat .num{font-size:20px}
+  .modal .box{padding:14px;border-radius:16px}
+  .content-actions{flex-wrap:wrap}
+  .content-actions .btn{flex:1 1 100%}
+  .card{padding:13px}
+  .grid{grid-template-columns:1fr 1fr !important}
+  /* 📱 باگ ۱: خطِ اسمِ فایل‌های انتخاب‌شده تمام‌عرض می‌شود تا سه‌نقطه واقعاً اعمال شود */
+  .media-upload-form .media-fileinfo{flex:1 1 100%}
+  /* 📱 باگ ۲-ب: فشرده‌سازی ناحیه‌ی آپلود در موبایل */
+  .media-box{padding:9px}
+  .media-box h4{margin:0 0 6px}
+  .media-box .muted{font-size:11px;line-height:1.7}
+  .media-caption{min-height:64px}
+  .media-upload-form{gap:7px}
+  /* 📱 باگ ۲-ج: فونت ۱۶px فیلدها در موبایل → سافاری آیفون دیگر صفحه را خودکار زوم نمی‌کند */
+  input,textarea,select,.media-caption,.media-type,.content-editor .field input,.content-editor .field textarea,.content-editor .field select{font-size:16px}
+  /* 📱 باگ ۴: نان‌ریزه‌ی فشرده‌تر */
+  .crumb{gap:5px;font-size:11.5px}
+  .crumb button{padding:4px 9px;font-size:11px}
+  /* 📱 باگ ۵: کارت‌های گالری کوتاه‌تر */
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+  .g-cap{max-height:36px;font-size:10px}
+  .g-foot{padding:4px;gap:4px}
+  .g-btn{padding:5px 3px;font-size:10.5px}
+}
+
+
+/* =========================================================
+ * ✍️ سیستم یکپارچه، تمیز و واکنش‌گرای ویرایش محتوای بات
+ * ========================================================= */
+.content-page-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;flex-wrap:wrap;width:100%;box-sizing:border-box}
+.content-page-top h2{margin:0 0 6px;font-size:20px}
+.content-page-top p{margin:0;line-height:1.8;font-size:12.5px;color:var(--m)}
+.content-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.content-note{color:var(--m);font-size:12px;line-height:1.8;background:#0c1527;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;width:100%;box-sizing:border-box}
+
+.content-section-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;width:100%;box-sizing:border-box}
+.content-section-card{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:14px 16px;text-align:right;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#131f37,#0e1830);color:var(--t);cursor:pointer;font:inherit;transition:.16s;min-width:0;overflow:hidden}
+.content-section-card:hover{border-color:#5d75a7;background:#172844;transform:translateY(-1px)}
+.content-section-card .section-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#203452;font-size:20px;flex:0 0 40px}
+.content-section-card .section-copy{min-width:0;flex:1 1 auto;overflow:hidden}
+.content-section-card .section-copy b{display:block;font-size:13.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.content-section-card .section-copy small{display:block;color:var(--m);font-size:11px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.content-section-card .section-count{color:var(--a);font-size:11.5px;white-space:nowrap;flex:0 0 auto}
+.content-section-card .section-arrow{color:var(--m);font-size:18px;flex:0 0 auto}
+
+.content-subnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap;width:100%;box-sizing:border-box}
+.content-subnav-copy{min-width:0;flex:1 1 auto}
+.content-subnav-copy h3{font-size:16px;margin:0 0 4px}
+.content-subnav-copy p{font-size:11.5px;color:var(--m);margin:0;line-height:1.6}
+.content-subnav-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.content-subnav .btn{white-space:nowrap;padding:8px 12px;font-size:12px}
+
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 14px;font-size:12px;width:100%;box-sizing:border-box}
+.crumb button{background:var(--p2);border:1px solid var(--line);color:var(--t);border-radius:9px;padding:6px 11px;font:inherit;cursor:pointer;font-size:12px;transition:.15s}
+.crumb button:hover{border-color:var(--b);color:var(--b)}
+.crumb .sep{color:var(--m);font-size:11px;user-select:none}
+.crumb .cur{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 16%,var(--p2)),var(--p2));border:1px solid color-mix(in srgb,var(--a) 45%,var(--line));border-radius:9px;padding:6px 11px;font-weight:600;color:var(--t)}
+
+.dir-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px;width:100%;box-sizing:border-box}
+.dir-head b{font-size:16px;font-weight:700}
+.dir-head p{margin:4px 0 0;font-size:12px;color:var(--m);line-height:1.6}
+
+.dir-list{display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box}
+.dir-row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:right;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--t);transition:.16s;min-width:0;overflow:hidden}
+.dir-row:hover{border-color:color-mix(in srgb,var(--b) 55%,var(--line));background:var(--p2);transform:translateY(-1px)}
+.dir-row:active{transform:translateY(0)}
+.dir-row .dir-ico{font-size:19px;flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--p2);border:1px solid var(--line)}
+.dir-row .dir-body{flex:1 1 auto;min-width:0;overflow:hidden}
+.dir-row .dir-body b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.dir-row .dir-body small{display:block;color:var(--m);font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-row .dir-tag{display:none}
+.dir-row .dir-go{color:var(--m);font-size:18px;flex:0 0 auto;margin-inline-start:auto}
+.dir-row .dir-del{background:transparent;border:0;color:#ff9fab;font-size:14px;cursor:pointer;padding:6px;border-radius:8px;flex:0 0 auto;opacity:.6;transition:.15s}
+.dir-row .dir-del:hover{opacity:1;background:rgba(255,113,131,.12)}
+.dir-row .dir-mini{background:var(--p2);border:1px solid var(--line);color:var(--b);border-radius:8px;padding:5px 10px;font:inherit;font-size:11.5px;cursor:pointer;flex:0 0 auto}
+.dir-row:hover .dir-mini{opacity:1}
+.dir-row.media-row .g-thumb{flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden;position:relative;display:grid;place-items:center;background:#0b1425;border:1px solid var(--line);font-size:22px}
+.dir-row.media-row .g-thumb img,.dir-row.media-row .g-thumb video{width:100%;height:100%;object-fit:cover}
+.dir-row.media-row .g-thumb .g-kind{position:absolute;bottom:2px;inset-inline-start:2px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;border-radius:6px;padding:1px 5px}
+
+.content-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 12px;flex-wrap:wrap;width:100%;box-sizing:border-box}
+.content-editor-head b{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.6;word-break:break-word}
+.content-editor-head .btn{padding:6px 12px;font-size:12px;flex:0 0 auto}
+.editor-hint{font-size:12px;color:var(--m);line-height:1.8;margin:0 0 14px}
+
+.content-editor{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0b1425;width:100%;box-sizing:border-box;margin-bottom:12px}
+.content-editor .field{margin-bottom:12px;width:100%;box-sizing:border-box}
+.content-editor .field label{display:block;font-size:12px;color:var(--m);margin-bottom:5px;font-weight:500}
+.content-editor .field input,.content-editor .field textarea,.content-editor .field select{width:100%;max-width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0c1527;color:var(--t);font:inherit;font-size:13.5px;line-height:1.6}
+.content-editor .field textarea{min-height:110px;resize:vertical;line-height:1.8}
+.content-editor .field input[type=number]{direction:ltr;text-align:left}
+.content-editor .editor-buttons{display:flex;gap:8px;margin-top:14px;width:100%;box-sizing:border-box;flex-wrap:wrap}
+.content-editor .editor-buttons .btn{flex:1 1 120px;padding:11px 14px;font-size:13px;text-align:center}
+
+.media-box{margin-top:14px;padding:14px;border:1px dashed #41658e;border-radius:12px;background:#101d35;width:100%;box-sizing:border-box}
+.media-box h4{font-size:13px;margin:0 0 6px}
+.media-box .muted{font-size:11.5px;line-height:1.7;display:block;margin-bottom:10px}
+.media-upload-form{display:grid;gap:10px;margin-top:10px;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box}
+.media-upload-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box}
+.media-caption{width:100%;box-sizing:border-box;background:var(--p2);border:1px solid var(--line);border-radius:10px;color:var(--t);padding:10px 12px;font:inherit;font-size:13px;line-height:1.8;resize:vertical;min-height:90px}
+.media-type{background:var(--p2);border:1px solid var(--line);border-radius:10px;color:var(--t);padding:9px 11px;font:inherit;font-size:12px}
+.media-fileinfo{font-size:12px;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin:12px 0;width:100%;box-sizing:border-box}
+.g-item{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b1425;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
+.g-media{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#070b16}
+.g-media img,.g-media video{width:100%;height:100%;object-fit:cover;display:block}
+.g-media .g-file{font-size:32px}
+.g-cap{font-size:11px;color:var(--t);background:var(--p2);padding:6px 8px;line-height:1.5;word-break:break-word;max-height:48px;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--line)}
+.g-foot{display:flex;gap:4px;padding:6px;background:var(--p2);border-top:1px solid var(--line)}
+.g-btn{flex:1;border:1px solid var(--line);border-radius:7px;background:var(--p);color:var(--t);font:inherit;font-size:11px;padding:5px 2px;cursor:pointer;text-align:center}
+
+@media(max-width:700px){
+  .content-section-cards{grid-template-columns:1fr}
+  .content-page-top{flex-direction:column}
+  .content-page-top .content-actions{width:100%}
+  .content-page-top .content-actions .btn{flex:1}
+  .content-subnav{flex-direction:column;align-items:stretch;gap:10px}
+  .content-subnav-actions{width:100%;justify-content:stretch}
+  .content-subnav-actions .btn{flex:1}
+  .editor-buttons .btn{flex:1 1 100%}
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+  .g-cap{max-height:36px;font-size:10px}
+  .g-foot{padding:4px;gap:4px}
+  .g-btn{padding:5px 3px;font-size:10.5px}
+  .dir-row{padding:10px 12px;gap:10px}
+  .dir-row .dir-ico{width:34px;height:34px;flex:0 0 34px;font-size:17px}
+  .dir-row .dir-body b{font-size:13px}
+  .dir-row .dir-body small{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scrim" id="scrim"></div>
+  <aside class="side" id="side">
+    <div class="brand"><div class="logo">🛡</div><div><b>ApplyFly</b><small>مدیریت بات اپلای فلای</small></div></div>
+    <nav class="nav">
+      <button class="on" data-p="home">📊 <span>آمار بات</span></button>
+      <button data-p="broadcast">📣 <span>پیام همگانی</span></button>
+      <button data-p="users" class="admin-only">👥 <span>کاربران</span></button>
+      <button data-p="ratings" class="admin-only">⭐ <span>امتیازها</span></button>
+      <button data-p="logs" class="admin-only">📜 <span>سوال‌های بی‌جواب</span></button>
+      <button data-p="content" class="content-editor-only">✍️ <span>ویرایش محتوا</span></button>
+      <button data-p="contract" class="owner-only">📄 <span>قرارداد</span></button>
+      <button data-p="admins" class="owner-only">👤 <span>مدیران</span></button>
+      <button data-p="settings" class="owner-only">⚙️ <span>تنظیمات</span></button>
+    </nav>
+    <div class="foot">نسخه پنل مدیریت · نقش فعلی: <span id="roleLabel">—</span>
+      <div class="live">سرویس آنلاین</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div>
+        <button class="btn mobile" onclick="toggleSide()">☰</button>
+        <h1 id="title">آمار بات</h1>
+        <p id="sub">نمای کلی عملکرد ربات و کاربران</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="mini" id="themeBtn" title="تیره / روشن" aria-label="تغییر تم">🌗</button>
+        <span class="role" id="roleBadge">ادمین</span>
+        <div class="avatar">ا</div>
+      </div>
+    </div>
+
+    <section id="home" class="page show">
+      <div id="notifyBanner" class="card" style="display:none;border-color:#b45309;background:linear-gradient(145deg,#3a2a12,#241a0d);margin-bottom:16px"></div>
+      <div class="grid">
+        <div class="stat"><span class="icon">👥</span><div class="label">کل کاربران</div><div class="num" id="total">—</div></div>
+        <div class="stat"><span class="icon">🟢</span><div class="label">فعال امروز</div><div class="num" id="active">—</div></div>
+        <div class="stat"><span class="icon">💬</span><div class="label">مشاورهها</div><div class="num" id="consult">—</div></div>
+        <div class="stat"><span class="icon">⏳</span><div class="label">روز باقیمانده</div><div class="num" id="days">—</div></div>
+      </div>
+      <div class="cols section">
+        <div class="card"><h2>🔥 پرکاربردترین بخش‌ها</h2><div id="sections" class="sections"><div class="empty">در حال بارگذاری…</div></div></div>
+        <div class="card"><h2>📈 فعالیت ۷ روز اخیر</h2><div id="activityWrap"><div class="empty">در حال بارگذاری…</div></div></div>
+      </div>
+      <div class="cols section">
+        <div class="card"><h2>🕒 آخرین کاربران</h2><div id="latest" class="rows"><div class="empty">در حال بارگذاری…</div></div></div>
+        <div class="card"><h2>📄 وضعیت قرارداد</h2><div id="contractMini" class="contractView"><div class="empty">در حال بارگذاری…</div></div></div>
+      </div>
+      <div class="cols section">
+        <div class="card"><h2>🤖 سوال‌هایی که هوش مصنوعی نتوانست جواب بدهد</h2><div id="homeAiLogMini" class="muted" style="font-size:12.5px;line-height:2">در حال خواندن…</div></div>
+        <div class="card content-editor-only"><h2>🕘 نسخه‌های قابل بازگشتِ محتوا</h2><div id="histMini" class="muted" style="font-size:12.5px;line-height:2">در حال خواندن…</div></div>
+        <div class="card"><h2>🛡️ میزِ مشاوره <button class="mini" onclick="loadHomeWatch()" title="به‌روزکردن">↻</button></h2><div id="watchBox" class="rows"><div class="sk-row"><div class="sk sk-line" style="width:50%"></div><div class="sk sk-line"></div></div></div></div>
+      </div>
+    </section>
+
+    <section id="broadcast" class="page">
+      <div class="card"><h2>📣 پیام همگانی</h2>
+        <p class="muted">با این ابزار به کاربران بات پیام می‌فرستی. ارسال از طریق Telegram Bot API انجام می‌شود.</p>
+        <div class="form">
+          <label>متن پیام <span class="muted" id="bcCount">(۰ کاراکتر)</span></label>
+          <textarea id="body" placeholder="متن پیام را اینجا بنویس…"></textarea>
+          <div class="two">
+            <div>
+              <label>مخاطب</label>
+              <select id="audience">
+                <option value="all">همه اعضا</option>
+                <option value="admins">ادمین‌ها</option>
+                <option value="members">اعضای عادی</option>
+              </select>
+            </div>
+            <div>
+              <label>فیلتر کشور (اختیاری)</label>
+              <select id="bcCountry"><option value="">بدون فیلتر</option></select>
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label>زمان‌بندی (خالی = همین حالا)</label>
+              <input id="bcSchedule" type="datetime-local">
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-end">
+              <button class="btn" onclick="broadcastPreview()">🧪 پیش‌نمایش برای خودم</button>
+            </div>
+          </div>
+          <button class="btn primary" onclick="broadcast()">📣 ارسال (صفِ امن)</button>
+          <p class="muted" style="margin:2px 0 0;font-size:12px">ارسال تکه‌تکه می‌شود تا با هزاران کاربر بات از کار نیفتد؛ برای زمان‌بندی، Triggers (cron) ورکر باید فعال باشد.</p>
+        </div>
+      </div>
+      <div class="card section"><h2>🗂 کارهای پیام همگانی</h2>
+        <div class="toolbar" style="margin:0 0 10px"><button class="btn" onclick="loadBroadcastJobs()">🔄 تازه‌سازی</button></div>
+        <div id="bcJobs" class="empty">در حال بارگذاری…</div>
+      </div>
+      <div class="card section"><h2>🌐 مانیتور ظرفیت CISIA (CEnT-S)</h2>
+        <p class="muted" style="margin:0 0 10px">هر ۵ دقیقه سایت تقویم را چک می‌کند؛ اگر برای دانشگاه‌های <b>@HOME</b> ظرفیت جدیدی باز شود، خودکار به همه کاربران خبر می‌دهد. (@UNI نادیده گرفته می‌شود)</p>
+        <div id="swView" class="empty">در حال بارگذاری…</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn" onclick="siteWatchCheckNow()">🔍 بررسی الان</button>
+          <button class="btn" onclick="siteWatchBroadcastNow()">📣 ارسال ظرفیت‌های فعلی به همه</button>
+          <button class="btn danger" onclick="siteWatchReset()">🔄 ریست حافظه</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="users" class="page admin-only">
+      <div class="toolbar">
+        <input id="search" class="search" placeholder="جستجوی نام، یوزرنیم یا آیدی…" aria-label="جستجوی کاربر">
+        <select id="userCountry" style="max-width:180px" aria-label="فیلتر کشور"><option value="">🌍 همه کشورها</option></select>
+        <select id="userSort" style="max-width:150px" aria-label="ترتیب"><option value="last_seen">آخرین فعالیت</option><option value="first_seen">تازۀ‌ورودی</option><option value="update_count">پرامیدترین</option></select>
+        <button class="btn" onclick="loadUsers(1)">🔎 جستجو</button>
+        <button class="btn ghost" onclick="exportUsers()">📥 خروجی CSV</button>
+      </div>
+      <div class="card">
+        <div id="userTable"><div class="sk-row"><div class="sk sk-line" style="width:40%"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line"></div></div></div>
+        <div class="pager"><span id="usersMeta">—</span><div class="pg"><button class="mini" id="prevPage" onclick="loadUsers(USER_PAGE-1)">⬅️ قبلی</button><span id="pageNo">—</span><button class="mini" id="nextPage" onclick="loadUsers(USER_PAGE+1)">بعدی ➡️</button></div></div>
+      </div>
+    </section>
+
+    <section id="logs" class="page admin-only">
+      <div class="card" style="max-width:900px">
+        <h2>📜 سوال‌های بی‌جوابِ هوش مصنوعی</h2>
+        <p class="muted" style="margin:0 0 12px">سوال‌هایی که هوش مصنوعی جوابشان را در محتوای بات پیدا نکرد، این‌جا ثبت می‌شوند (و هم‌زمان خودکار برای مشاورها فرستاده می‌شود). وقتی یکی از مشاورها به آن کاربر پاسخ دهد، خودکار «پاسخ‌داده‌شده» می‌خورد.</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+          <span class="badge" id="aiLogCount">۰ باز</span>
+          <button class="mini" onclick="loadAiLog()">↻ تازه‌سازی</button>
+          <button class="mini owner-only-ui" onclick="clearAiLog()">🧹 پاک‌کردن همه</button>
+        </div>
+        <div id="aiLogBox" class="rows"><div class="empty">در حال بارگذاری…</div></div>
+      </div>
+    </section>
+
+    <section id="ownerlogs" class="page owner-only">
+      <div class="card" style="max-width:900px">
+        <button class="btn ghost" onclick="go('settings')">⚙️ بازگشت به تنظیمات</button>
+        <h2 style="margin-top:14px">📜 لاگ‌ها — سوال‌های بی‌جوابِ هوش مصنوعی</h2>
+        <p class="muted" style="margin:0 0 12px">سوال‌هایی که هوش مصنوعی جوابشان را در محتوای بات پیدا نکرد این‌جا ثبت می‌شوند. وقتی یکی از مشاورها به آن کاربر پاسخ دهد، خودکار «پاسخ‌داده‌شده» می‌خورد.</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+          <span class="badge" id="ownerAiLogCount">۰ باز</span>
+          <button class="mini" onclick="loadAiLog()">↻ تازه‌سازی</button>
+          <button class="mini" onclick="clearAiLog()">🧹 پاک‌کردن همه</button>
+        </div>
+        <div id="ownerAiLogBox" class="rows"><div class="empty">در حال بارگذاری…</div></div>
+      </div>
+    </section>
+
+    <section id="ratings" class="page admin-only">
+      <div class="card" style="max-width:900px">
+        <h2>⭐ امتیاز کاربران به مشاوره‌ها</h2>
+        <div id="ratingsBox"><div class="sk-row"><div class="sk sk-line" style="width:45%"></div><div class="sk sk-line"></div></div></div>
+      </div>
+    </section>
+
+    <section id="contract" class="page owner-only">
+      <div class="cols">
+        <div class="card"><h2>📄 وضعیت فعلی</h2><div id="contractView" class="contractView"><div class="empty">در حال بارگذاری…</div></div>
+          <button class="btn ghost" style="margin-top:14px" onclick="cancelContract()">⛔ لغو / پایان قرارداد</button>
+        </div>
+        <div class="card"><h2>➕ قرارداد جدید / تمدید</h2>
+          <div class="form">
+            <label>مدت قرارداد</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn primary" data-days="7" onclick="pickDays(7)">۷ روز (۱ هفته)</button>
+              <button class="btn" data-days="14" onclick="pickDays(14)">۱۴ روز</button>
+              <button class="btn" data-days="30" onclick="pickDays(30)">۳۰ روز</button>
+              <button class="btn" data-days="90" onclick="pickDays(90)">۹۰ روز</button>
+            </div>
+            <label>تعداد روز (دلخواه)</label>
+            <input id="duration" type="number" min="1" max="3650" step="1" value="7" inputmode="numeric" oninput="syncPreset();previewEnd()">
+            <label>زمان شروع (خالی = همین لحظه)</label>
+            <input id="start" type="datetime-local" oninput="previewEnd()">
+            <div class="muted" id="endPreview" style="font-size:12px;line-height:2"></div>
+            <button class="btn primary" onclick="saveContract()">💾 ثبت قرارداد</button>
+            <p class="muted" style="font-size:11px;margin:0;line-height:2">قراردادِ قبلی باطل می‌شود و ربات دقیقاً N روزِ بعد، در همین ساعت و دقیقه، خودکار غیرفعال می‌شود.</p>
+            <div class="content-note" style="border-radius:12px;font-size:11.5px;line-height:2">⚠️ بدون قراردادِ فعال، ربات برای کاربران غیرفعال است (فقط تو به‌عنوان مالک می‌توانی از آن استفاده کنی). اگر می‌خواهی ربات بدون قرارداد هم روشن بماند، متغیر <b>REQUIRE_CONTRACT=0</b> را به ورکر اضافه کن.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admins" class="page owner-only">
+      <div class="card"><h2>👤 مدیریت مدیران</h2>
+        <div class="form">
+          <label>آیدی عددی مدیر جدید</label>
+          <input id="adminId" inputmode="numeric" placeholder="مثلاً 123456789">
+          <button class="btn primary" onclick="addAdmin()">➕ افزودن مدیر</button>
+        </div>
+        <div id="adminList" class="rows section"><div class="empty">در حال بارگذاری…</div></div>
+      </div>
+    </section>
+
+    <section id="settings" class="page owner-only"><div class="card settings-card"><h2>⚙️ تنظیمات</h2><p class="muted">تنظیمات مدیریتی ربات را از این بخش کنترل کنید.</p>
+<button class="btn" style="width:100%;margin-top:12px" onclick="go('profile')">🪪 متن‌های بات و ظاهرِ پیام‌ها <span style="float:left">←</span></button><button class="btn primary" style="width:100%;margin-top:12px" onclick="go('forcejoin')">🔒 مدیریت جوین اجباری <span style="float:left">←</span></button><button class="btn" style="width:100%;margin-top:10px" onclick="go('ai')">🤖 بخش هوش مصنوعی <span style="float:left">←</span></button><button class="btn" style="width:100%;margin-top:10px" onclick="go('ownerlogs')">📜 لاگ‌ها <span style="float:left">←</span></button></div></section>
+
+    <section id="profile" class="page owner-only">
+      <div class="card" style="max-width:900px">
+        <div class="content-heading"><div><h2>🪪 متن‌های بات</h2><p class="muted">همان چیزی که در صفحه‌ی «About» تلگرام و وقتی کاربر بات را باز می‌کند دیده می‌شود. منوی دستوراتِ کنار کادر چت عمداً خالی است.</p></div></div>
+        <div class="form">
+          <label>نام بات (خالی = همان نامی که در BotFather هست)</label>
+          <input id="pfName" maxlength="64" placeholder="مثلاً: اپلای فلای | ایتالیا">
+          <div class="two">
+            <div><label>توضیح کوتاه (زیر ۱۲۰ کاراکتر)</label><input id="pfShort" maxlength="120"></div>
+            <div><label>تعداد کاراکتر توضیح بلند</label><input id="pfCount" disabled value="0"></div>
+          </div>
+          <label>توضیح بلند (زیر ۵۱۲ کاراکتر — همان About)</label>
+          <textarea id="pfDesc" style="min-height:170px"></textarea>
+          <div class="content-actions">
+            <button class="btn primary" onclick="saveBotProfile()">💾 ذخیره و اعمال روی تلگرام</button>
+            <button class="btn ghost" onclick="loadBotProfile(true)">↺ بازیابی مقادیر ذخیره‌شده</button>
+          </div>
+        <div class="form" style="border-top:1px solid var(--line);padding-top:14px;margin-top:6px">
+          <h3 style="margin:0 0 4px">⚙️ تنظیم‌های رفتاری بات</h3>
+          <p class="muted" style="margin:0 0 10px;font-size:12px">اینها متن نیستند؛ رفتار خودِ بات را عوض می‌کنند.</p>
+          <label class="chk"><input type="checkbox" id="stRate"> ⭐ بعد از ثبت مشاوره، از کاربر بخواهد امتیاز بدهد</label>
+          <label class="chk"><input type="checkbox" id="stClean"> 🧹 وقتی صفحه‌ی جدیدی از بات باز می‌شود، پیام‌های رسانه‌ایِ صفحه‌ی قبلی پاک شود</label>
+          <label class="chk"><input type="checkbox" id="stWebapp"> 🪟 دکمه‌ی «گفت‌وگو با مشاور» به‌صورت Mini App باز شود (اول در BotFather آدرس را ست کن)</label>
+          <label class="chk"><input type="checkbox" id="stPaid"> 💎 گزارشِ پولیِ «نقشه‌ی راه» با پرداختِ Telegram Stars فعال باشد</label>
+          <div class="two">
+            <div><label>قیمتِ گزارش (استارز، ۱ تا ۱۰۰۰۰)</label><input id="stPrice" type="number" min="1" max="10000" step="1" value="50" inputmode="numeric"></div>
+            <div><label>دکمه‌ی گزارش</label><input id="stPriceHint" disabled value="💎 داخل منوی هر کشور نمایش داده می‌شود"></div>
+          </div>
+          <p class="muted" style="margin:0 0 10px;font-size:12px">💡 برای استارز به درگاه پرداخت نیاز نیست؛ فقط بات باید در @BotFather پرداخت را پشتیبانی کند. بعد از پرداختِ موفق، گزارش برای همان کاربر رایگان می‌ماند.</p>
+          <div class="content-actions"><button class="btn primary" onclick="saveBotSettings()">💾 ذخیره تنظیم‌ها</button></div>
+        </div>
+        <div class="form" style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px">
+          <h3 style="margin:0 0 4px">🕘 تاریخچه‌ی محتوا (بازگشتِ نسخه)</h3>
+          <p class="muted" style="margin:0 0 10px;font-size:12px">هر بار که محتوایی را ذخیره کنی، نسخه‌ی قبل از تغییر نگه داشته می‌شود (تا ۲۰ نسخه). می‌توانی برگردی.</p>
+          <div class="content-actions"><button class="btn" onclick="openHistory()">📜 نمایش تاریخچه</button></div>
+        </div>
+        <div class="form" style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px">
+          <h3 style="margin:0 0 4px">⚡ پاسخ‌های آماده‌ی مشاور</h3>
+          <p class="muted" style="margin:0 0 10px;font-size:12px">این متن‌ها فقط برای ادمین‌ها در صفحه‌ی گفت‌وگو به‌صورت دکمه دیده می‌شود (کاربر عادی چیزی نمی‌بیند). با یک کلیک در فیلدِ پیام قرار می‌گیرد.</p>
+          <div id="qrBox" class="rows"><div class="empty">در حال خواندن…</div></div>
+          <div class="content-actions">
+            <button class="btn ghost" onclick="qrAdd()">＋ افزودن پاسخ</button>
+            <button class="btn" onclick="loadQuickReplies(true)">↻ بازیابی</button>
+            <button class="btn primary" onclick="saveQuickReplies()">💾 ذخیره</button>
+          </div>
+        </div>
+          <p class="muted" style="font-size:12px">⏱ بعد از ذخیره، تنظیمات در همان لحظه به تلگرام فرستاده می‌شود؛ برای بات‌های دیگر هم تا یک دقیقه‌ی بعد اعمال می‌شود.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="forcejoin" class="page owner-only"><div class="card" style="max-width:900px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px"><div><button class="btn ghost" onclick="go('settings')">⚙️ بازگشت به تنظیمات</button><h2 style="font-size:22px;margin:14px 0 6px">🔒 جوین اجباری</h2><p class="muted" style="margin:0;line-height:1.9">دسترسی کاربران فقط پس از عضویت در همه‌ی کانال‌ها و گروه‌های تعیین‌شده فعال می‌شود.</p></div></div><div style="background:linear-gradient(135deg,#102d49,#173b35);border:1px solid #2d8bf6;border-radius:16px;padding:16px;margin-bottom:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:28px;line-height:1;background:#173b35;border-radius:13px;padding:9px 11px">🛡️</div><div><b style="font-size:15px">وضعیت سرویس</b><div class="muted" style="margin-top:5px">فعال بودن بررسی عضویت کاربران</div></div><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input id="fjEnabled" type="checkbox" style="display:none"><span id="fjSwitch" onclick="fjEnabled.click();this.classList.toggle('on',fjEnabled.checked)" style="width:52px;height:28px;border-radius:20px;background:#475569;display:inline-block;position:relative;transition:.2s"><i style="position:absolute;width:22px;height:22px;right:3px;top:3px;background:white;border-radius:50%;transition:.2s"></i></span><b id="fjState">غیرفعال</b></label></div></div><div class="content-note" style="border-radius:14px">💡 بات باید در هر کانال یا گروه <b>ادمین</b> باشد. نام کانال یا گروه خودکار دریافت می‌شود؛ برای موارد خصوصی، آیدی عددی و لینک دعوت را وارد کنید.</div><div style="background:#0b1425;border:1px solid #1e2d47;border-radius:16px;padding:16px;margin-top:16px"><h3 style="margin:0 0 14px">➕ افزودن کانال یا گروه</h3><div class="form"><label>آیدی کانال یا گروه</label><input id="fjChatId" placeholder="@channel یا -1001234567890"><label>لینک دعوت <span class="muted">(برای خصوصی)</span></label><input id="fjInvite" placeholder="https://t.me/+..."><button class="btn primary" onclick="addFJ()">➕ افزودن به فهرست</button></div></div><div style="margin-top:20px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">📋 فهرست دسترسی‌ها</h3><span class="badge" id="fjCount">۰ مورد</span></div><div id="fjList" class="rows"><div class="empty">هنوز کانال یا گروهی اضافه نشده است.</div></div></div><button class="btn primary" style="width:100%;margin-top:18px;padding:14px" onclick="saveFJ()">💾 ذخیره تنظیمات جوین اجباری</button></div></div></section><section id="content" class="page content-editor-only">
+      <div class="card" style="max-width:900px">
+        <div class="content-page-top">
+          <div>
+            <h2>📝 ویرایش محتوای بات</h2>
+            <p class="muted">اول یک بخش را انتخاب کن، بعد وارد زیر‌بخش‌های همان قسمت شو. تغییرات برای همه کاربران بات اعمال می‌شود.</p>
+          </div>
+          <div class="content-actions">
+            <button class="btn" onclick="loadContentTree(ACTIVE_ROOT)">🔄 تازه‌سازی</button>
+            <button class="btn ghost" onclick="openHistory()">🕘 تاریخچه</button>
+          </div>
+        </div>
+
+        <div id="contentSectionHome">
+          <div class="content-note">🌳 اینجا صفحه‌ی اصلی ویرایش است. هر کارت یک بخش از خودِ بات است؛ با ورود به آن، آیتم‌های همان بخش را می‌بینی. برای عکس، ویدیو یا فایل، داخل دانشگاه‌ها/مدارک به شاخه‌ی رسانه برو.</div>
+          <div id="contentSectionCards" class="content-section-cards"><div class="empty">در حال بارگذاری بخش‌های بات…</div></div>
+
+          <div class="card section" id="auditCard" style="margin-top:18px;margin-bottom:0">
+            <h2>🧹 چه چیزی هنوز جای‌خالی دارد؟</h2>
+            <p class="muted" style="margin-top:-8px;font-size:12.5px">فقط برای راهنماییِ تو؛ هیچ رفتاری از بات را عوض نمی‌کند.</p>
+            <div id="auditBody"><div class="sk-row"><div class="sk sk-line" style="width:55%"></div><div class="sk sk-line"></div></div></div>
+          </div>
+        </div>
+
+        <div id="contentSectionView" style="display:none">
+          <div class="content-subnav">
+            <div class="content-subnav-copy">
+              <h3 id="contentSectionTitle">بخش بات</h3>
+              <p id="contentSectionDescription">زیر‌بخش‌ها</p>
+            </div>
+            <div class="content-subnav-actions">
+              <button class="btn ghost" onclick="showContentHome()">🏠 بخش‌های بات</button>
+              <button class="btn primary" id="contentAddBtn" onclick="showNewItemDialog()">➕ افزودن</button>
+            </div>
+          </div>
+          <div class="crumb" id="contentCrumb"></div>
+          <div class="content-note" id="contentDirHint">🌲 از این نقطه شروع کن و مرحله‌به‌مرحله داخل شاخه‌ها برو؛ هر چیزی که اینجا باز کنی فقط همان قسمت است و به بقیه کاری ندارد.</div>
+
+          <div id="contentDirView">
+            <div class="dir-head">
+              <div><b id="dirTitle">—</b><p class="muted" id="dirSub">یک مورد را برای ورود یا ویرایش انتخاب کن</p></div>
+            </div>
+            <div id="contentDirList" class="dir-list"></div>
+          </div>
+
+          <div id="contentEditView" style="display:none">
+            <div class="content-editor-head">
+              <button class="btn ghost" onclick="leaveEdit()">⬅️ بازگشت به لیست</button>
+              <b id="editorLabel">✏️ ویرایش</b>
+              <button class="btn ghost danger" id="editorDeleteBtn" onclick="deleteEditingNode()" style="display:none">🗑 حذف</button>
+            </div>
+            <p id="editorHint" class="editor-hint"></p>
+
+            <div id="contentNewItem" class="content-editor content-new" style="display:none">
+              <div class="field"><label>نوع بخش</label><select id="newItemType"><option value="country">🌍 کشور</option><option value="scholarship">💰 بورسیه</option><option value="document">📄 متن مدارک</option><option value="university">🎓 دانشگاه</option><option value="section">🧩 زیربخش (داخل بورسیه)</option></select></div>
+              <div id="newItemParentWrap" class="field" style="display:none"><label>کشور والد</label><select id="newItemParent"></select></div>
+              <input type="hidden" id="newItemKey" value="">
+              <div id="newItemAutoKeyNote" class="array-empty">🆔 شناسه لازم نیست — خودش خودکار از روی «عنوان نمایشی» ساخته می‌شود.</div>
+              <div class="field"><label>عنوان نمایشی</label><input id="newItemName" placeholder="نامی که کاربر می‌بیند"></div>
+              <div id="newItemFlagWrap" class="field"><label>پرچم کشور</label><input id="newItemFlag" value="🌐" maxlength="8"></div>
+              <div id="newItemInfoWrap" class="field"><label id="newItemInfoLabel">توضیحات اولیه (بعداً هم قابل ویرایش است)</label><textarea id="newItemInfo" placeholder="متن را وارد کن…"></textarea></div>
+              <div id="newItemUniInfoNote" class="array-empty" style="display:none">🆔 نیازی به شناسه نیست — خودکار از روی «عنوان نمایشی» ساخته می‌شود (مثلاً «دانشگاه میلان» ← milan). 🖼 برای «اینفو»ی دانشگاه متنی لازم نیست؛ بعد از ساخت دانشگاه واردش شو و عکس را آپلود کن و کپشن بگذار. عکس + کپشن + دکمه‌های مقطع در بات یکجا نمایش داده می‌شوند.</div>
+              <div class="editor-buttons"><button class="btn primary" onclick="createContentItem()">✅ ایجاد</button><button class="btn" onclick="cancelNewItem()">انصراف</button></div>
+            </div>
+
+            <div id="contentEditor">
+              <div id="editorFields" class="form"></div>
+              <div id="contentMediaBox" class="media-box" style="display:none">
+                <h4 id="mediaBoxTitle">🖼 رسانه‌های این بخش (آلبوم)</h4>
+                <span class="muted" id="mediaBoxHint">عکس‌ها و ویدیوها در بات به‌صورت «آلبوم» (گروه‌های حداکثر ۱۰تایی) و بدون کپشن نمایش داده می‌شوند.</span>
+                <div id="mediaGallery" class="gallery"></div>
+                <div class="media-upload-form">
+                  <div class="media-upload-row">
+                    <label class="btn up-btn">📁 انتخاب عکس/فایل
+                      <input id="contentMediaFile" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" style="display:none">
+                    </label>
+                    <span id="contentMediaFileInfo" class="media-fileinfo">هنوز فایلی انتخاب نشده</span>
+                  </div>
+                  <textarea id="contentMediaCaption" class="media-caption" rows="4" placeholder="✏️ کپشنِ زیر عکس (اختیاری) — همان متن «اینفو» که در بات زیر عکس دیده می‌شود. اینتر بزن و خط‌به‌خط بنویس؛ خط‌ها در بات حفظ می‌شوند."></textarea>
+                  <div class="media-upload-row">
+                    <select id="contentMediaType" class="media-type"><option value="">نوع: خودکار</option><option value="photo">عکس</option><option value="video">ویدیو</option><option value="document">فایل / PDF</option><option value="audio">صوت</option></select>
+                    <button type="button" id="contentMediaSaveBtn" class="btn primary" onclick="uploadContentMedia()" disabled style="flex:1">💾 ذخیره و آپلود</button>
+                  </div>
+                  <small class="muted" id="mediaBoxHelp" style="line-height:1.9;display:block">۱) فایل را انتخاب کن ← ۲) «ذخیره و آپلود» را بزن. در بات، عکس‌ها و ویدیوها «آلبومی» (گروه‌های حداکثر ۱۰تایی) و بدون کپشن نمایش داده می‌شوند — فقط «اینفو»ی دانشگاه کپشن دارد.</small>
+                </div>
+              </div>
+              <div class="editor-buttons" id="editorActionBtns" style="margin-top:16px">
+                <button class="btn primary" onclick="saveContentItem()">💾 ذخیره تغییرات</button>
+                <button class="btn" onclick="leaveEdit()">بازگشت</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+                                <section id="ai" class="page owner-only">
+      <div class="card" style="max-width:900px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+          <div>
+            <button class="btn ghost" onclick="go('settings')">⚙️ بازگشت به تنظیمات</button>
+            <h2 style="font-size:22px;margin:14px 0 6px">🤖 بخش هوش مصنوعی</h2>
+            <p class="muted" style="margin:0;line-height:1.9">سرویس‌های هوش مصنوعی را اضافه کن — Gemini گوگل یا هر API سازگار با OpenAI، هرکدام با URL و کلید خودش. سرویس اول «اصلی» است؛ اگر از کار بیفتد بات خودکار سراغ بعدی‌ها می‌رود.</p>
+          </div>
+        </div>
+        <div class="form">
+          <div class="two">
+            <div>
+              <label>حداکثر عکس برای هر سوال (۰ تا ۲۰)</label>
+              <input id="aiMaxImages" type="number" min="0" max="20" step="1" value="8" inputmode="numeric">
+            </div>
+            <div>
+              <label>وضعیت پاسخگویی</label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:11px">
+                <input id="aiEnabled" type="checkbox" checked style="width:auto"> فعال بودن پاسخگویی هوش مصنوعی
+              </label>
+            </div>
+          </div>
+          <div><button class="btn primary" onclick="saveAiConfig()">💾 ذخیره تنظیمات کلی</button></div>
+        </div>
+        <div class="section" style="margin-top:18px;border:0;padding-top:0">
+          <h3 style="margin:0 0 4px">➕ افزودن سرویس جدید</h3>
+          <p class="muted" style="margin:0 0 12px;font-size:11.5px;line-height:1.9">کلید (و در صورت نیاز آدرس) را وارد کن و «تست کلید» را بزن — همه‌ی مدل‌های در دسترسِ همین کلید لیست می‌شوند؛ مدل‌ها را تست بگیر، یکی را انتخاب کن و ذخیره کن. سرویسِ تازه‌اضافه می‌شود <b>سرویس اصلی</b> و سرویس‌های قبلی به پشتیبان تبدیل می‌شوند.</p>
+          <div class="form">
+            <div class="two">
+              <div>
+                <label>نام سرویس (اختیاری)</label>
+                <input id="aiNewName" placeholder="مثلاً OpenRouter یا Gemini پشتیبان" autocomplete="off">
+              </div>
+              <div>
+                <label>نوع API</label>
+                <select id="aiNewKind">
+                  <option value="">خودکار (تشخیص از روی آدرس)</option>
+                  <option value="gemini">Gemini — API بومی گوگل</option>
+                  <option value="openai">OpenAI-سازگار (chat/completions)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label>آدرس API (برای Gemini گوگل می‌توانی خالی بگذاری)</label>
+              <input id="aiNewUrl" placeholder="https://api.openai.com/v1 یا https://openrouter.ai/api/v1" autocomplete="off">
+            </div>
+            <div>
+              <label>کلید API</label>
+              <div style="display:flex;gap:8px">
+                <input id="aiNewKey" type="password" placeholder="sk-… / AIza…" autocomplete="off">
+                <button class="btn" type="button" style="flex:0 0 auto" onclick="toggleAiKey()">👁 نمایش</button>
+              </div>
+            </div>
+            <div><button class="btn primary" style="width:100%" onclick="testNewProvider()">🧪 تست کلید و دریافت مدل‌ها</button></div>
+            <div id="aiNewTestResult" style="display:none;background:#0b1425;border:1px solid #1e2d47;border-radius:12px;padding:12px;font-size:12px;line-height:2;max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-word"></div>
+          </div>
+        </div>
+        <div id="aiModelsWrap" class="section" style="display:none;margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="margin:0">📋 مدل‌های در دسترس این کلید <span id="aiModelsProviderName" style="color:var(--a)"></span></h3>
+            <span class="badge" id="aiModelsCount">۰ مدل</span>
+          </div>
+          <div id="aiModels" class="rows"><div class="empty">هنوز تست نگرفته‌ای؛ کلید را وارد کن و «تست کلید و دریافت مدل‌ها» را بزن.</div></div>
+          <div id="aiTestResult" style="display:none;margin-top:12px;background:#0b1425;border:1px solid #1e2d47;border-radius:12px;padding:12px;font-size:12px;line-height:2;max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-word"></div>
+        </div>
+        <div class="section" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap">
+            <h3 style="margin:0">🔄 سرویس‌ها به ترتیب تلاش (fallback)</h3>
+            <button class="btn" onclick="testAiChain()">🔁 تست زنجیره</button>
+          </div>
+          <div id="aiProviders" class="rows"></div>
+          <div id="aiChainResult" style="display:none;margin-top:12px;background:#0b1425;border:1px solid #1e2d47;border-radius:12px;padding:12px;font-size:12px;line-height:2;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word"></div>
+        </div>
+        <p class="muted" style="font-size:11px;line-height:2;margin-top:16px">💡 هوش مصنوعی فقط از اطلاعاتِ ثبت‌شده در خودِ بات (متن + عکس‌ها) پاسخ می‌دهد و هرگز از دانش خودش جواب نمی‌دهد؛ اگر سوالی را نداند، سوال کاربر خودکار برای مشاورهای انسانی فرستاده می‌شود. اگر سرویس اصلی خطا بدهد، بات خودکار سراغ سرویس‌های بعدی می‌رود و فقط وقتی همه از کار بیفتند به کاربر پیام «در دسترس نیست» می‌دهد.<br>🖼 اگر کاربر وسطِ گفت‌وگو عکسی بفرستد، هوش مصنوعی همان را می‌خواند و جزئیاتش را توضیح می‌دهد. برای سوال‌های موضوعی (مثلاً درباره‌ی یک دانشگاه یا مدارک)، همه‌ی عکس‌های همان موضوع (رشته‌های هر سه مقطع + عکس‌های خودش + عکس‌های مدارک) به‌صورت ادغام‌شده به مدل می‌روند تا پاسخ کامل و یکپارچه باشد؛ در این حالت سقفِ تعداد عکس خودکار بالاتر می‌رود.<br>📝 <b>تقسیم کارِ عکس‌خوانی (OCR):</b> هر سرویس در کارتش یک چک‌باکس «🖼 عکس‌خوانی (OCR)» دارد که به‌صورت خودکار از روی نوع و اسم مدل حدس زده می‌شود (قابل تغییرِ دستی). اگر <b>مدلِ اصلی عکس نخوانَد</b> ولی یکی از سرویس‌های دیگر OCR داشته باشد، آن سرویس فقط <b>متنِ عکس‌ها را استخراج می‌کند</b> و متن به مدلِ اصلی داده می‌شود تا <b>جوابِ نهایی را همیشه مدلِ اصلی بدهد</b>؛ عکسِ خام به مدلی که عکس نمی‌فهمد فرستاده نمی‌شود. فقط اگر مدلِ اصلی کلاً خطا بدهد، سرویس بعدیِ عکس‌خوان مستقیم خودش با عکس‌ها جواب می‌دهد.<br>⛔ با برداشتنِ تیکِ «فعال بودن پاسخگویی» و ذخیره: دکمه‌ی «🤖 پرسش و پاسخ با هوش مصنوعی» به‌کلی از بخش مشاوره‌ی بات حذف می‌شود و کاربر با زدن «💬 مشاوره» مستقیم به مشاورِ انسانی می‌رود. با روشن‌کردنِ دوباره، منوی انتخاب برمی‌گردد.<br>🎓 پیشنهاد دانشگاه: اگر کاربر بپرسد «می‌خوام فلان رشته رو بخونم، کدوم دانشگاه‌ها رو پیشنهاد می‌کنی؟»، عکسِ رشته‌های همه‌ی دانشگاه‌ها به مدل می‌رود تا از رویِ همان عکس‌ها پیشنهادِ مشخص بدهد (مثلاً «دانشگاه تورین برو، دانشگاه بولونیا برو»). اما اگر دقیقاً بپرسد «رشته‌های فلان مقطعِ دانشگاهِ X چیه؟»، مدل لیست را در چت نمی‌نویسد؛ به‌جایش یک دکمه‌ی تک‌ردیفی در «ردیفِ اول» (قبل از همان ۴ گزینه‌ی همیشگی) می‌گذارد که کاربر را مستقیم به صفحه‌ی رشته‌های همان دانشگاه می‌برد (لیست خواناتر است و چت شلوغ نمی‌شود).<br>⏳ موقعِ پاسخ‌دادن بات دیگر ساکت نمی‌مانَد: بلافاصله پیامِ «سوالت را گرفتم» می‌فرستد که مرحله‌به‌مرحله به‌روز می‌شود (عکس‌ها را می‌خوانم ← می‌نویسم) و نشانِ «در حال تایپ…» هم مداوم refresh می‌شود تا کاربر فکر نکند بات از کار افتاده؛ در پایان همان پیام تبدیل به پاسخِ نهایی می‌شود.</p>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<div class="modal" id="userModal" role="dialog" aria-modal="true" aria-label="پروفایل کاربر">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3 style="margin:0;font-size:16px">👤 پروفایل کاربر</h3>
+      <button class="mini" onclick="closeUserModal()" aria-label="بستن">✕</button>
+    </div>
+    <div id="userModalBody" style="margin-top:14px"><div class="sk-row"><div class="sk sk-line"></div><div class="sk sk-line" style="width:70%"></div></div></div>
+  </div>
+</div>
+<div class="modal" id="histModal" role="dialog" aria-modal="true" aria-label="تاریخچه‌ی محتوا">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3 style="margin:0;font-size:16px">🕘 تاریخچه‌ی محتوا</h3>
+      <button class="mini" onclick="document.getElementById('histModal').classList.remove('on')" aria-label="بستن">✕</button>
+    </div>
+    <div id="histBody" style="margin-top:14px"><div class="sk-row"><div class="sk sk-line"></div><div class="sk sk-line" style="width:70%"></div></div></div>
+  </div>
+</div>
+<div class="modal" id="captionModal" role="dialog" aria-modal="true" aria-label="ویرایش کپشن">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3 style="margin:0;font-size:16px">✏️ ویرایش کپشنِ زیر عکس</h3>
+      <button class="mini" onclick="closeCaptionModal()" aria-label="بستن">✕</button>
+    </div>
+    <p class="muted" style="font-size:12px;margin:10px 0;line-height:1.9">همان متن «اینفو» است که در بات زیر عکس نشان داده می‌شود. اینتر بزن و خط‌به‌خط بنویس؛ فاصله‌ها و خط‌ها حفظ می‌شوند.</p>
+    <textarea id="captionModalText" rows="10" style="width:100%;min-height:200px;line-height:2" placeholder="کپشن را اینجا بنویس…"></textarea>
+    <div class="content-actions" style="margin-top:14px">
+      <button class="btn primary" onclick="saveCaptionFromModal()">💾 ذخیره کپشن</button>
+      <button class="btn" onclick="closeCaptionModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const titles={home:['آمار بات','نمای کلی عملکرد ربات و کاربران'],logs:['لاگ‌ها','سوال‌های بی‌جوابِ هوش مصنوعی و رویدادهای پشتیبانی'],ownerlogs:['لاگ‌ها','سوال‌های بی‌جوابِ هوش مصنوعی'],ratings:['امتیازها','نظر کاربران درباره‌ی مشاوره‌ها'],broadcast:['پیام همگانی','ارسال پیام به گروه‌های مشخص از کاربران'],users:['کاربران','فهرست کامل اعضای ربات'],contract:['قرارداد','مدیریت قرارداد و زمان‌بندی'],admins:['مدیران','مدیران مجاز دسترسی به پنل'],settings:['تنظیمات','پیکربندی ورکر'],content:['ویرایش محتوای بات','مدیریت بخش‌های محتوای ربات'],forcejoin:['جوین اجباری','مدیریت عضویت کاربران در کانال‌ها و گروه‌ها'],ai:['بخش هوش مصنوعی','سرویس‌های AI (Gemini و سازگار با OpenAI)، تست مدل‌ها و زنجیره‌ی پشتیبان'],
+profile:['متن‌های بات','About، نام بات و ظاهر پیام‌ها'],audit:['جای‌خالی‌ها','فهرست بخش‌های ناقص']};
+const q=location.search;
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+async function api(path,opt={}){const isForm=typeof FormData!=='undefined'&&opt.body instanceof FormData;const headers={...(opt.headers||{})};if(!isForm&&!headers['Content-Type'])headers['Content-Type']='application/json';let p=String(path);const _amp=p.indexOf('&'),_qm=p.indexOf('?');if(_amp>=0&&(_qm<0||_amp<_qm))p=p.slice(0,_amp)+'?'+p.slice(_amp+1);const qs=q.replace(/^\?/,'');const r=await fetch(p+(qs?(p.indexOf('?')>=0?'&':'?')+qs:''),{...opt,headers});let d={};try{d=await r.json()}catch{}if(!r.ok){const labels={content_storage_unavailable:'ذخیره‌سازی محتوا تنظیم نشده است؛ SESSIONS یا DB را به Worker وصل کن.',target_is_not_media_list:'این مسیر لیست رسانه نیست.',tg_upload_failed:'ارسال فایل به تلگرام ناموفق بود.',file_too_large:'حجم فایل زیاد است.',duplicate_key:'این شناسه قبلاً وجود دارد.',invalid_parent_section:'والدِ این زیربخش پیدا نشد؛ از لیستِ «زیربخش‌ها» اضافه کن.',invalid_key:'شناسه معتبر نیست.',not_found:'مورد پیدا نشد.',unauthorized:'لینک نامعتبر یا منقضی است؛ پنل را از دکمه‌ی داخل تلگرام باز کن.',panel_only:'فقط از طریق پنل ممکن است.',owner_only:'این بخش فقط برای مالک است.',content_editor_only:'این بخش فقط برای مدیرِ محتوا است.',owner_restricted:'این امکان محدود شده است.',bad_body:'درخواست نامعتبر است.',bad_json:'درخواست نامعتبر است.',bad_schedule:'زمانِ زمان‌بندی نامعتبر است.',storage_unavailable:'ذخیره‌سازی در دسترس نیست.',no_api_key:'اول یک سرویس هوش مصنوعی اضافه کن.',send_failed:'ارسال پیام ناموفق بود.',invalid_id:'آیدی عددی معتبر نیست.',already_owner:'این آیدی مالک ربات است.',contract_inactive:'قراردادِ سرویس فعال نیست.',no_file:'فایلی انتخاب نشده است.',bad_type:'نوع فایل مجاز نیست.',rate_limited:'خیلی سریع! کمی صبر کن.'};throw Error(labels[d.error]||d.error||'خطا در ارتباط با سرور')}return d}
+/* ---------- ⚙️ تنظیم‌های رفتاری + ⭐ امتیازها + 🕘 تاریخچه ---------- */
+async function loadBotSettings(){try{const d=await api('/api/bot-settings');const s=d.settings||{};const set=(id,v)=>{const e=document.getElementById(id);if(e)e.checked=!!v};set('stRate',s.rate_prompt!==false);set('stClean',s.clean_pages!==false);set('stWebapp',!!s.web_app);set('stPaid',!!s.paid_report);const pr=document.getElementById('stPrice');if(pr)pr.value=Number(s.report_price)||50}catch(e){}}
+async function saveBotSettings(){const g=id=>{const e=document.getElementById(id);return e?e.checked:false};const priceEl=document.getElementById('stPrice');const price=Math.max(1,Math.min(10000,Math.round(Number.isFinite(Number(priceEl&&priceEl.value))&&Number(priceEl&&priceEl.value)>0?Number(priceEl&&priceEl.value):50)));if(priceEl)priceEl.value=price;
+  try{await api('/api/bot-settings',{method:'POST',body:JSON.stringify({settings:{rate_prompt:g('stRate'),clean_pages:g('stClean'),web_app:g('stWebapp'),paid_report:g('stPaid'),report_price:price}})});toast('✅ تنظیم‌ها ذخیره شد و روی بات اعمال می‌شود')}catch(e){toast(e.message)}}
+async function loadQuickReplies(force){
+  const box=document.getElementById('qrBox');if(!box)return;
+  if(QR_LOADED&&!force){qrRender();return}
+  try{const d=await api('/api/quick-replies');QR_ITEMS=(d.quick_replies||[]).map(x=>({title:String(x.title||''),text:String(x.text||'')}));QR_LOADED=true;qrRender()}
+  catch(e){box.innerHTML='<div class="empty">❌ '+escA(e.message)+'</div>'}
+}
+let QR_ITEMS=[],QR_LOADED=false;
+function qrRender(){
+  const box=document.getElementById('qrBox');if(!box)return;
+  if(!QR_ITEMS.length){box.innerHTML='<div class="empty">هنوز پاسخی ثبت نشده — «＋ افزودن پاسخ» را بزن.</div>';return}
+  box.innerHTML=QR_ITEMS.map((q,i)=>'<div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0">'+
+    '<input data-qr="t:'+i+'" value="'+escA(q.title)+'" maxlength="40" placeholder="عنوانِ دکمه (مثلاً ⏳ در صف بررسی)" style="width:100%;margin-bottom:6px">'+
+    '<textarea data-qr="x:'+i+'" maxlength="900" rows="2" placeholder="متنِ کاملِ پاسخ" style="width:100%">'+escA(q.text)+'</textarea></div>'+
+    '<button class="mini" data-qr="d:'+i+'" title="حذف">🗑</button></div>').join('');
+  box.querySelectorAll('[data-qr]').forEach(el=>{
+    const p=String(el.getAttribute('data-qr')).split(':');const i=Number(p[1]);
+    if(p[0]==='t')el.oninput=()=>{if(QR_ITEMS[i])QR_ITEMS[i].title=el.value};
+    if(p[0]==='x')el.oninput=()=>{if(QR_ITEMS[i])QR_ITEMS[i].text=el.value};
+    if(p[0]==='d')el.onclick=()=>{QR_ITEMS.splice(i,1);qrRender()};
+  });
+}
+function qrAdd(){QR_ITEMS.push({title:'',text:''});QR_LOADED=true;qrRender();
+  const box=document.getElementById('qrBox');const inputs=box?box.querySelectorAll('input[data-qr^="t"]'):[];
+  if(inputs.length)inputs[inputs.length-1].focus();}
+async function saveQuickReplies(){
+  const clean=QR_ITEMS.map(q=>({title:String(q.title||'').trim().slice(0,40),text:String(q.text||'').replace(/\r\n/g,'\n').trim().slice(0,900)})).filter(q=>q.text);
+  try{const d=await api('/api/quick-replies',{method:'POST',body:JSON.stringify({quick_replies:clean})});
+    QR_ITEMS=(d.quick_replies||[]).map(x=>({title:String(x.title||''),text:String(x.text||'')}));QR_LOADED=true;qrRender();
+    toast('✅ پاسخ‌های آماده ذخیره شد و در صفحه‌ی گفت‌وگو اعمال می‌شود')}catch(e){toast(e.message)}
+}
+async function loadAiLog(){
+  const boxes=[document.getElementById('aiLogBox'),document.getElementById('ownerAiLogBox')].filter(Boolean);
+  try{
+    const d=await api('/api/ai-log');
+    const es=d.entries||[];
+    [document.getElementById('aiLogCount'),document.getElementById('ownerAiLogCount')].forEach(c=>{if(c)c.textContent=fa(d.open_count||0)+' باز'});
+    const mini=document.getElementById('homeAiLogMini');
+    const dest=(ROLE==='owner'?'ownerlogs':'logs');
+    if(mini)mini.innerHTML=es.length?((d.open_count>0?'<span class="badge warn">⏳ '+fa(d.open_count)+' سوالِ بی‌جواب</span> ':'<span class="badge">✅ همه پاسخ گرفتند</span> ')+'<button class="mini" onclick="go(\''+dest+'\')">مشاهدهٔ سوال‌های بی‌جواب</button>'):'سوالِ بی‌جوابی ثبت نشده 🎉';
+    if(!boxes.length)return;
+    if(!es.length){boxes.forEach(el=>el.innerHTML='<div class="empty">هیچ سوالِ بی‌جوابی ثبت نشده — هوش مصنوعی به همه جواب داده 👌</div>');return}
+    const html=es.map(x=>'<div class="row" style="align-items:flex-start;gap:8px"><span style="flex:1;min-width:0">'+
+      (x.status==='answered'?'<span class="badge">✅ پاسخ داده شد'+(x.answered_by?' · '+escA(x.answered_by):'')+'</span> ':'<span class="badge warn">⏳ بی‌جواب</span>')+
+      '<b style="display:block;margin:6px 0 2px;white-space:normal;word-break:break-word">'+escA(x.question)+'</b>'+
+      '<small class="muted">👤 '+escA(x.name||'')+' · 🆔 '+escA(x.uid||'—')+(x.country?' · 🌍 '+escA(x.country):'')+' · 🕒 '+fmtDT(x.at)+'</small></span>'+
+      (x.status!=='answered'?'<button class="mini" data-air="'+escA(x.id)+'" title="علامت‌گذاری به‌عنوان پاسخ‌داده‌شده">✔️</button>':'')+
+      '</div>').join('');
+    boxes.forEach(el=>{
+      el.innerHTML=html;
+      el.querySelectorAll('[data-air]').forEach(bt=>bt.onclick=async()=>{try{await api('/api/ai-log',{method:'POST',body:JSON.stringify({action:'resolve',id:bt.getAttribute('data-air')})});toast('✅ علامت‌گذاری شد');loadAiLog()}catch(e){toast(e.message)}});
+    });
+  }catch(e){boxes.forEach(el=>el.innerHTML='<div class="empty">❌ '+escA(e.message)+'</div>');const mini=document.getElementById('homeAiLogMini');if(mini)mini.textContent='—'}
+}
+function clearAiLog(){
+  if(!confirm('همهٔ لاگِ سوال‌های بی‌جواب پاک شود؟'))return;
+  api('/api/ai-log',{method:'POST',body:JSON.stringify({action:'clear'})}).then(()=>{toast('🧹 لاگ پاک شد');loadAiLog()}).catch(e=>toast(e.message));
+}
+let WATCH_T=null,CUR_PAGE='home';
+async function loadHomeWatch(){
+  const box=document.getElementById('watchBox');if(!box)return;
+  try{
+    const d=await api('/api/chat/conversations');
+    const list=(d.conversations||[]);
+    const unread=list.reduce((a,c)=>a+(Number(c.unread)||0),0);
+    const waiting=list.filter(c=>c.last_sender==='user').slice(0,4);
+    box.innerHTML='<div style="margin-bottom:8px">'+(unread>0?'<span class="badge pip">🔴 '+fa(unread)+' پیامِ خوانده‌نشده</span> ':'<span class="badge">✅ همه خوانده شده</span>')+
+      (waiting.length?'<span class="badge info">⏳ '+fa(waiting.length)+' گفت‌وگو در انتظارِ پاسخِ شما</span>':'')+'</div>'+
+      (waiting.length?waiting.map(c=>'<div class="row"><span>'+escA(c.name)+' <small class="muted">'+escA(c.sub||'')+'</small></span><b>'+fa(c.unread||0)+'</b></div>').join(''):'<p class="muted" style="margin:0">پیامِ بی‌پاسخی نداری 👌</p>')+
+      '<div class="content-actions" style="margin-top:8px"><button class="mini" onclick="openChatPage()">💬 بازکردنِ صفحه‌ی گفت‌وگو</button> <button class="mini" onclick="loadHomeWatch()">↻ تازه‌سازی</button></div>';
+    document.title=(unread>0?'('+fa(unread)+') ':'')+(document.title.replace(/^\([^)]*\)\s*/,''));
+  }catch(e){box.innerHTML='<p class="muted">نمایشِ گفت‌وگوها خوانده نشد.</p>'}
+}
+function startHomeWatch(){stopHomeWatch();WATCH_T=setInterval(()=>{if(!document.hidden&&CUR_PAGE==='home')loadHomeWatch().catch(()=>{})},15000)}
+function stopHomeWatch(){if(WATCH_T){clearInterval(WATCH_T);WATCH_T=null}}
+function renderRatings(r){const el=document.getElementById('ratingsBox');if(!el)return;if(!r||!r.count){el.innerHTML='<div class="empty">هنوز امتیازی ثبت نشده است. بعد از اولین مشاوره این‌جا دیده می‌شود.</div>';return}
+  const stars='★'.repeat(Math.round(r.avg))+'☆'.repeat(Math.max(0,5-Math.round(r.avg)));const max=Math.max(...Object.values(r.histogram||{1:1}),1);
+  el.innerHTML='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="font-size:28px;color:var(--y);letter-spacing:3px">'+stars+'</div><div><b style="font-size:20px">'+fa(r.avg)+'</b> <span class="muted">از ۵ · '+fa(r.count)+' امتیاز</span></div></div>'
+  +'<div style="margin-top:12px">'+[5,4,3,2,1].map(n=>'<div class="audit-item" style="grid-template-columns:52px 1fr 46px;padding:7px 0"><span>⭐ '+fa(n)+'</span><span class="prog"><i style="width:'+Math.round(((r.histogram||{})[n]||0)/max*100)+'%"></i></span><span class="muted">'+fa((r.histogram||{})[n]||0)+'</span></div>').join('')+'</div>'}
+async function loadHistMini(){const mini=document.getElementById('histMini');if(!mini)return;try{const d=await api('/api/content/history');const h=d.history||[];mini.innerHTML=h.length?'آخرین نسخه: <b>'+fmtDT(h[0].created_at)+'</b><div style="margin-top:8px"><button class="mini" onclick="openHistory()">📜 '+fa(h.length)+' نسخه — نمایش</button></div>':'هنوز نسخه‌ای ذخیره نشده است. بعد از اولین ذخیره‌ی محتوا ساخته می‌شود.'}catch(e){mini.innerHTML='تاریخچه خوانده نشد.'}}
+async function loadRatings(){try{const d=await api('/api/ratings');renderRatings(d.ratings)}catch(e){const el=document.getElementById('ratingsBox');if(el)el.innerHTML='<div class="empty">امتیازها خوانده نشد.</div>'}}
+let HIST=[];
+async function openHistory(){document.getElementById('histModal').classList.add('on');await renderHistory()}
+async function renderHistory(){const el=document.getElementById('histBody');if(!el)return;el.innerHTML='<div class="sk-row"><div class="sk sk-line"></div><div class="sk sk-line" style="width:70%"></div><div class="sk sk-line" style="width:40%"></div></div>';
+  try{const d=await api('/api/content/history');HIST=d.history||[];
+    el.innerHTML=HIST.length?'<p class="muted" style="margin:0 0 10px;font-size:12px">'+fa(HIST.length)+' نسخه نگه داشته شده — بازگشت، همان محتوا را برمی‌گرداند و خودش هم در تاریخچه می‌ماند.</p>'+HIST.map((h,hi)=>'<div class="audit-item"><div><b style="font-size:13px">'+fmtDT(h.created_at)+'</b><small>'+escA(h.note||'بدون یادداشت')+' · '+fa(Math.round((h.bytes||0)/1024))+' کیلوبایت</small></div><button class="mini js-hist-restore" data-i="'+hi+'">↩️ بازگشت</button></div>').join(''):'<div class="empty">هنوز نسخه‌ای در تاریخچه نیست. بعد از اولین ذخیره‌ی محتوا ساخته می‌شود.</div>';
+    el.querySelectorAll('.js-hist-restore').forEach(b=>b.onclick=()=>{const h=HIST[Number(b.dataset.i)||0];if(h)restoreHist(h.id)});
+    const mini=document.getElementById('histMini');if(mini)mini.innerHTML=(HIST&&HIST.length)?'آخرین نسخه: <b>'+fmtDT(HIST[0].created_at)+'</b><div style="margin-top:8px"><button class="mini" onclick="openHistory()">📜 '+fa(HIST.length)+' نسخه — نمایش</button></div>':'هنوز نسخه‌ای ذخیره نشده است.';
+  }catch(e){el.innerHTML='<div class="empty">'+escA(e.message)+'</div>';const mini=document.getElementById('histMini');if(mini)mini.innerHTML='تاریخچه خوانده نشد.'}}
+async function restoreHist(id){if(!confirm('مطمئنی؟ محتوای بات به همین نسخه برمی‌گردد (نسخه‌ی فعلی هم در تاریخچه می‌ماند).'))return;try{const d=await api('/api/content/restore',{method:'POST',body:JSON.stringify({id})});toast('↩️ بازگردانده شد');document.getElementById('histModal').classList.remove('on');if(d.audit)loadAudit();if(typeof loadContentTree==='function')loadContentTree(typeof ACTIVE_ROOT!=='undefined'?ACTIVE_ROOT:undefined);renderHistory().catch(()=>{});loadRatings().catch(()=>{})}catch(e){toast(e.message)}}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',3500)}
+/* ---------- ابزارهای قراردادِ دقیق + وضعیت نوتیف ---------- */
+let SERVER_OFFSET=0;let CUR_CONTRACT=null;let TZ_LABEL='';
+function fmtDT(iso){try{return new Date(iso).toLocaleString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return iso||'\u2014'}}
+function sNow(){return Date.now()+SERVER_OFFSET}
+function cdText(ms){const t=Math.max(0,Math.floor(ms/1000));const d=Math.floor(t/86400);const h=Math.floor((t%86400)/3600);const m=Math.floor((t%3600)/60);const s=t%60;return fa(d)+' روز و '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function contractStatus(c){if(!c)return{label:'بدون قرارداد',cls:'warn'};if(c.active)return{label:'فعال',cls:''};if(c.pending)return{label:'شروع نشده',cls:'warn'};const cancelled=c.deactivated_at&&Date.parse(c.deactivated_at)<(c.end_ms||0)-60000;return{label:cancelled?'لغو شده':'پایان یافته',cls:'warn'}}
+function cdTarget(c){if(!c)return null;if(c.active)return{ms:c.end_ms-sNow(),pre:''};if(c.pending)return{ms:(c.start_ms||0)-sNow(),pre:'تا شروع: '};return null}
+function tickCountdown(){const a=document.getElementById('contractMiniCd');const b=document.getElementById('contractViewCd');const dy=document.getElementById('days');const st=contractStatus(CUR_CONTRACT);['contractMiniSt','contractViewSt'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=st.label;el.className='badge '+st.cls}});const tgt=cdTarget(CUR_CONTRACT);if(!tgt){if(a)a.textContent=CUR_CONTRACT?'متوقف':'—';if(b)b.textContent=CUR_CONTRACT?'متوقف':'—';if(dy)dy.textContent=st.label;return}const rem=tgt.ms;const txt=rem>0?tgt.pre+cdText(rem):(CUR_CONTRACT&&CUR_CONTRACT.pending?'اکنون آغاز شد':'۰ روز و 00:00:00');if(a)a.textContent=txt;if(b)b.textContent=txt;if(dy)dy.textContent=rem>0?Math.ceil(rem/86400000)+' روز':'۰ روز'}
+setInterval(tickCountdown,1000);
+function renderNotifyBanner(n){const el=document.getElementById('notifyBanner');if(!el)return;const pending=(n&&n.pending)||0;const failed=(n&&n.failed)||0;if(!pending&&!failed){el.style.display='none';return}el.style.display='block';el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>\uD83D\uDCEC '+fa(pending)+' نوتیف در صف ارسال</b><div class="muted" style="margin-top:5px;font-size:12px">ربات تا وقتی نرسند، هر چند دقیقه دوباره تلاش می‌کند'+(failed?' · '+fa(failed)+' مورد بعد از تلاشِ زیاد ناموفق ماند':'')+'.</div></div><button class="btn" onclick="flushNotify()">🔄 تلاشِ دوباره حالا</button></div>'}
+async function flushNotify(){try{const d=await api('/api/notify/flush',{method:'POST',body:JSON.stringify({})});toast('✅ '+fa(d.sent||0)+' ارسال شد · '+fa(d.pending||0)+' هنوز در صف');load()}catch(e){toast(e.message)}}
+function pickDays(n){const el=document.getElementById('duration');if(el)el.value=n;syncPreset();previewEnd()}
+function syncPreset(){const v=Number(document.getElementById('duration').value);document.querySelectorAll('[data-days]').forEach(b=>{b.className='btn'+(Number(b.dataset.days)===v?' primary':'')})}
+function previewEnd(){const el=document.getElementById('endPreview');if(!el)return;const days=Math.floor(Number(document.getElementById('duration').value||0));if(!days||days<1){el.textContent='';return}const st=document.getElementById('start').value?new Date(document.getElementById('start').value).getTime():sNow();el.textContent='⏳ پایان دقیق: '+fmtDT(new Date(st+days*86400000).toISOString())}
+let ROLE='owner';
+let IS_CONTENT_EDITOR=false; // ✍️ آیا این کاربر «مدیرِ محتوا» است؟ (ویرایش محتوا از پنل مالک به پنل وبِ او منتقل شده)
+function go(id){CUR_PAGE=id;const sec=document.getElementById(id);if(sec&&sec.classList.contains('owner-only')&&ROLE!=='owner'){toast('⛔ این بخش فقط برای مالک است.');return}if(sec&&sec.classList.contains('admin-only')&&ROLE==='owner'){toast('👥 این بخش مخصوص تیم ادمین است و در پنل مالک نیست.');return}if(sec&&sec.classList.contains('content-editor-only')&&!IS_CONTENT_EDITOR){toast('✍️ این بخش فقط برای مدیرِ محتوا است.');return}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('show',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===id||(id==='forcejoin'&&x.dataset.p==='settings')||(id==='ai'&&x.dataset.p==='settings')||(id==='ownerlogs'&&x.dataset.p==='settings')));title.textContent=(titles[id]||['',''])[0];sub.textContent=(titles[id]||['',''])[1];side.classList.remove('open');scrim.classList.remove('on');if(id==='users')loadUsers(USER_PAGE);if(id==='contract')loadContract();if(id==='admins')loadAdmins();if(id==='content'){loadContentTree();loadAudit()};if(id==='settings')loadFJ();if(id==='forcejoin')loadFJ();if(id==='ai')loadAiConfig();if(id==='profile'){loadBotProfile();loadBotSettings();loadQuickReplies()}if(id==='home'){loadHomeWatch();startHomeWatch();loadAiLog()}if(id==='logs'||id==='ownerlogs')loadAiLog();if(id==='ratings')loadRatings();if(id==='broadcast'){loadBroadcastJobs();loadSiteWatch()}}
+document.querySelectorAll('.nav button').forEach(x=>x.onclick=()=>go(x.dataset.p));
+function applyRole(role){const isOwner=role==='owner';ROLE=role;const ownerEls=document.querySelectorAll('.owner-only');ownerEls.forEach(b=>b.style.display=isOwner?'':'none');document.querySelectorAll('.owner-only-ui').forEach(b=>b.style.display=isOwner?'':'none');document.querySelectorAll('.admin-only').forEach(b=>b.style.display=isOwner?'none':'');document.querySelectorAll('.content-editor-only').forEach(b=>b.style.display=IS_CONTENT_EDITOR?'':'none');const rb=document.getElementById('roleBadge');rb.textContent=isOwner?'مالک':'ادمین';rb.classList.toggle('owner',isOwner);document.getElementById('roleLabel').textContent=isOwner?'مالک':'ادمین';if(!isOwner){const sel=document.getElementById('audience');sel.innerHTML='<option value="members">اعضای عادی</option>';go('home')}}
+async function loadFJ(){try{const d=await api('/api/force-join');fjEnabled.checked=!!d.enabled;window.FJ=d.chats||[];renderFJ()}catch(e){toast(e.message)}}function renderFJ(){const on=!!fjEnabled.checked;fjSwitch.classList.toggle('on',on);fjSwitch.style.background=on?'#20b486':'#475569';fjSwitch.querySelector('i').style.transform=on?'translateX(-24px)':'translateX(0)';fjState.textContent=on?'فعال':'غیرفعال';fjCount.textContent=fa((window.FJ||[]).length)+' مورد';fjList.innerHTML=(window.FJ||[]).map((x,i)=>`<div class="row" style="background:#101d32;border:1px solid #1e2d47;border-radius:12px;padding:12px 14px;margin:8px 0"><span><b>📢 ${escA(x.title||'در حال تشخیص نام…')}</b><small class="muted" style="display:block;margin-top:4px">${escA(x.chat_id)}${x.invite_url?' · لینک دعوت ثبت شده':''}</small></span><button class="btn danger" onclick="FJ.splice(${i},1);renderFJ()">🗑 حذف</button></div>`).join('')||'<div class="empty">هنوز کانال یا گروهی اضافه نشده است.</div>'}function addFJ(){const id=fjChatId.value.trim();if(!id)return toast('شناسه کانال یا گروه را وارد کن');window.FJ=window.FJ||[];FJ.push({chat_id:id,invite_url:fjInvite.value.trim()});fjChatId.value=fjInvite.value='';renderFJ()}async function saveFJ(){try{await api('/api/force-join',{method:'POST',body:JSON.stringify({enabled:fjEnabled.checked,chats:window.FJ||[]})});toast('✅ تنظیمات جوین اجباری ذخیره شد و نام کانال خودکار تشخیص داده شد');loadFJ()}catch(e){toast(e.message)}}
+async function load(){try{const d=await api('/api/dashboard');if(d.server_now)SERVER_OFFSET=d.server_now-Date.now();IS_CONTENT_EDITOR=!!d.content_editor;applyRole(d.role);total.textContent=fa(d.total_users);active.textContent=fa(d.active_today);consult.textContent=fa(d.consultations);CUR_CONTRACT=d.contract||null;days.textContent=d.contract?.remaining_days==null?'بدون قرارداد':fa(d.contract.remaining_days)+' روز';renderSections(d.sections||[]);renderLatest(d.latest||[]);renderActivity(d.activity||[]);renderContractMini(d.contract);renderNotifyBanner({pending:d.pending_notifications,failed:d.failed_notifications});if(d.role!=='owner')renderRatings(d.ratings);if(IS_CONTENT_EDITOR)loadHistMini();tickCountdown()}catch(e){toast(e.message);total.textContent=active.textContent=consult.textContent=days.textContent='—'}}
+function renderSections(s){const el=document.getElementById('sections');if(!s.length){el.innerHTML='<div class="empty">هنوز آماری ثبت نشده است.</div>';return}const max=Math.max(...s.map(x=>x.count),1);el.innerHTML=s.map(x=>`<div class="srow"><div class="sname">${x.label}<div class="sbar"><i style="width:${Math.round(x.count/max*100)}%"></i></div></div><span class="badge">${fa(x.count)}</span></div>`).join('')}
+function renderContractMini(c){CUR_CONTRACT=c;const el=document.getElementById('contractMini');if(!c){el.innerHTML='<div class="empty">قرارداد فعالی وجود ندارد.</div>';tickCountdown();return}const st=contractStatus(c);el.innerHTML='<p><span class="badge '+st.cls+'" id="contractMiniSt">'+st.label+'</span> <span class="badge">'+fa(c.days||0)+' روز</span></p><h3 id="contractMiniCd">'+(c.active?cdText(c.remaining_ms):(c.pending?'تا شروع: '+cdText(Math.max(0,(c.start_ms||0)-sNow())):'متوقف'))+'</h3><p class="muted">📅 شروع: '+fmtDT(c.start_at)+'<br>'+(c.pending?'⏳ ':'⛔ ')+'پایان: '+fmtDT(c.end_at)+(TZ_LABEL?'<br>🕐 همه‌ی زمان‌ها به وقتِ '+TZ_LABEL:'')+(c.deactivated_at&&!c.active?'<br>⏹ غیرفعال‌سازی: '+fmtDT(c.deactivated_at):'')+'</p>'}
+function renderLatest(a){latest.innerHTML=a.length?a.map(u=>`<div class="row"><span>${escA(u.first_name||'')} ${escA(u.last_name||'')}<small class="muted"> @${escA(u.username||'بدون یوزرنیم')}</small></span><span class="muted">${new Date(u.last_seen).toLocaleDateString('fa-IR')}</span></div>`).join(''):'<div class="empty">هنوز عضوی ثبت نشده است.</div>'}
+function renderActivity(a){const w=document.getElementById('activityWrap');if(!a.length){w.innerHTML='<div class="empty">داده‌ای در ۷ روز اخیر نیست.</div>';return}const max=Math.max(...a.map(x=>x.count),1);w.innerHTML=`<div class="bars">${a.map(x=>`<div style="text-align:center;flex:1"><div class="bar" style="height:${Math.max(6,Math.round(x.count/max*88))}px"><span>${fa(x.count)}</span></div><div class="bx">${new Date(x.day+'T00:00').toLocaleDateString('fa-IR',{day:'numeric'})}</div></div>`).join('')}</div>`}
+let USER_PAGE=1,USER_TOTAL=0,USER_SIZE=25,USER_SORT='last_seen';
+const escA=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+async function loadUsers(page){
+  const el=document.getElementById('userTable');
+  if(page)USER_PAGE=Math.max(1,page);
+  if(!Number.isFinite(USER_PAGE)||USER_PAGE<1)USER_PAGE=1;
+  el.innerHTML='<div class="sk-row"><div class="sk sk-line" style="width:35%"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line" style="width:80%"></div></div>';
+  try{
+    const c=document.getElementById('userCountry'),so=document.getElementById('userSort');
+    USER_SORT=so?so.value:'last_seen';
+    const qs='&page='+USER_PAGE+'&size='+USER_SIZE+'&sort='+encodeURIComponent(USER_SORT)
+      +(c&&c.value?'&country='+encodeURIComponent(c.value):'')
+      +(search.value?'&q='+encodeURIComponent(search.value.trim()):'');
+    const d=await api('/api/users'+qs);
+    const a=d.users||[];USER_TOTAL=Number(d.total||0);
+    // فهرست کشورها برای فیلتر
+    if(c&&d.countries){
+      const cur=c.value;
+      if(c.options.length<=1){
+        const names=(window.CONTENT_COUNTRIES)||(d.countries||[]).map(x=>x.country_id);
+        (d.countries||[]).forEach(x=>{const o=document.createElement('option');o.value=x.country_id;
+          o.textContent=String(x.country_id)+(x.n!=null?' ('+fa(x.n)+')':'');c.appendChild(o)});
+      }
+      c.value=cur||'';
+    }
+    if(window.ADMIN_KEY_countries===undefined){window.CONTENT_COUNTRIES=(d.countries||[]).map(x=>x.country_id)}
+    document.getElementById('bcCountry')&&fillBcCountries(d.countries||[]);
+    if(!a.length){el.innerHTML='<div class="empty">کاربری یافت نشد.</div>'}
+    else el.innerHTML=`<table class="table"><thead><tr><th>نام</th><th>آیدی</th><th>اولین ورود</th><th>آخرین ورود</th><th>پیام‌ها</th><th></th></tr></thead><tbody>${
+      a.map(u=>`<tr data-uid="${escA(u.telegram_id)}" style="cursor:pointer" onclick="openUserModal('${escA(u.telegram_id)}')">
+        <td>${escA((u.first_name||'')+' '+(u.last_name||''))}<br><small class="muted">@${escA(u.username||'—')}</small></td>
+        <td>${escA(u.telegram_id)}</td>
+        <td>${new Date(u.first_seen).toLocaleDateString('fa-IR')}</td>
+        <td>${new Date(u.last_seen).toLocaleDateString('fa-IR')}</td>
+        <td>${fa(u.update_count)}</td>
+        <td><button class="mini">🔎 جزئیات</button></td></tr>`).join('')}</tbody></table>`;
+    const pages=Math.max(1,Number(d.pages||1));
+    document.getElementById('usersMeta').textContent=fa(USER_TOTAL)+' کاربر · صفحه '+fa(USER_PAGE)+' از '+fa(pages);
+    document.getElementById('pageNo').textContent=fa(USER_PAGE)+'/'+fa(pages);
+    refreshUserFlags().catch(()=>{});
+    document.getElementById('prevPage').disabled=USER_PAGE<=1;
+    document.getElementById('nextPage').disabled=USER_PAGE>=pages;
+  }catch(e){el.innerHTML='<div class="empty">❌ '+escA(e.message)+'</div>'}
+}
+function exportUsers(){location.href='/api/users/export'+q}
+function fillBcCountries(list){
+  const s=document.getElementById('bcCountry');if(!s)return;
+  const cur=s.value;const base=s.options.length===1;
+  if(base)s.innerHTML='<option value="">بدون فیلتر</option>';
+  (list||[]).forEach(x=>{
+    if(base){const o=document.createElement('option');o.value=x.country_id;o.textContent='🌍 '+String(x.country_id)+' ('+fa(x.n)+')';s.appendChild(o)}
+  });
+  s.value=cur||'';
+}
+async function openUserModal(id){
+  const m=document.getElementById('userModal'),b=document.getElementById('userModalBody');
+  m.classList.add('on');
+  b.innerHTML='<div class="sk-row"><div class="sk sk-line" style="width:45%"></div><div class="sk sk-line"></div><div class="sk sk-line" style="width:70%"></div></div>';
+  try{
+    const d=await api('/api/users/detail?id='+encodeURIComponent(id));
+    const u=d.user||{};
+    const days=d.days||{};const dk=Object.keys(days).sort().slice(-14);
+    const max=Math.max(1,...dk.map(k=>days[k]));
+    b.innerHTML=`
+      <div class="rows"><div class="row"><span>👤 نام</span><b>${escA((u.first_name||'')+' '+(u.last_name||''))}</b></div>
+      <div class="row"><span>@ یوزرنیم</span><b>${escA(u.username||'—')}</b></div>
+      <div class="row"><span>🆔 آیدی</span><b>${escA(u.telegram_id)}</b></div>
+      <div class="row"><span>🎛 نقش</span><b>${d.is_admin?'ادمین':'کاربر عادی'}</b></div>
+      <div class="row"><span>📅 اولین / آخرین ورود</span><b>${new Date(u.first_seen).toLocaleDateString('fa-IR')} · ${new Date(u.last_seen).toLocaleDateString('fa-IR')}</b></div>
+      <div class="row"><span>✉️ تعداد پیام</span><b>${fa(u.update_count)}</b></div></div>
+      <h3 style="font-size:14px;margin:16px 0 6px">📈 فعالیت ۱۴ روز اخیر</h3>
+      <div class="bars" style="height:78px">${dk.length?dk.map(k=>`<div style="text-align:center;flex:1"><div class="bar" style="height:${Math.max(5,Math.round(days[k]/max*62))}px" title="${fa(days[k])} رخداد"><span>${fa(days[k])}</span></div><div class="bx">${new Date(k+'T00:00').toLocaleDateString('fa-IR',{day:'numeric',month:'numeric'})}</div></div>`).join(''):'<div class="empty">رخدادی ثبت نشده</div>'}</div>
+      <h3 style="font-size:14px;margin:16px 0 6px">💬 مشاوره‌ها (${fa((d.consults||[]).length)})</h3>
+      ${(d.consults||[]).length?`<div class="rows">${d.consults.map(c=>`<div class="row"><span>#${fa(c.id)} · ${escA(c.country_id||'—')}</span><small class="muted">${fmtDT(c.created_at)}</small></div>`).join('')}</div>`:'<p class="muted">—</p>'}
+      <h3 style="font-size:14px;margin:16px 0 6px">🧾 آخرین رخدادهای منو</h3>
+      <div class="rows">${(d.events||[]).slice(0,12).map(e=>`<div class="row"><span>${escA(e.label||e.type)}</span><small class="muted">${fmtDT(e.at)}</small></div>`).join('')||'<p class="muted">—</p>'}</div>
+      <div id="modArea">
+      <h3 style="font-size:14px;margin:16px 0 6px">🛡️ دسترسی و یادداشت</h3>
+      <div id="flagBox" class="rows"><div class="empty">در حال خواندن…</div></div>
+      <div class="form" style="margin-top:8px">
+        <div class="two">
+          <div><label>مدت (خالی = همیشگی)</label><select id="flagMins">
+            <option value="">همیشگی</option><option value="60">۱ ساعت</option><option value="180">۳ ساعت</option>
+            <option value="1440">۱ روز</option><option value="10080">۷ روز</option><option value="43200">۳۰ روز</option>
+          </select></div>
+          <div><label>دلیل (اختیاری، فقط برای خودت)</label><input id="flagReason" maxlength="200" placeholder="مثلاً اسپم"></div>
+        </div>
+        <textarea id="userNote" rows="2" maxlength="800" placeholder="یادداشتِ تازه روی این کاربر… (۲۵ یادداشتِ آخر می‌ماند)" style="width:100%;margin:8px 0"></textarea>
+        <div class="content-actions">
+          <button class="btn" onclick="setUserFlag('${escA(u.telegram_id)}','block')">⛔ بلاک</button>
+          <button class="btn" onclick="setUserFlag('${escA(u.telegram_id)}','mute')">🤫 میوت</button>
+          <button class="btn ghost" onclick="setUserFlag('${escA(u.telegram_id)}','unblock')">🔓 رفعِ بلاک</button>
+          <button class="btn ghost" onclick="setUserFlag('${escA(u.telegram_id)}','unmute')">🔊 رفعِ میوت</button>
+          <button class="btn primary" onclick="setUserFlag('${escA(u.telegram_id)}','note')">💾 یادداشت</button>
+        </div>
+      </div>
+      </div>
+      <div class="content-actions" style="margin-top:14px">
+        <button class="btn ghost" onclick="tgOpenUser('${escA(u.telegram_id)}')">📲 بازکردن چت در تلگرام</button>
+        <button class="btn ghost" onclick="copyText('${escA(u.telegram_id)}')">📋 کپی آیدی</button>
+      </div>`;
+    loadUserFlags(u.telegram_id);
+  }catch(e){b.innerHTML='<p class="muted">❌ '+escA(e.message)+'</p>'}
+}
+let USER_FLAGS={};
+function openChatPage(){window.open(location.origin+'/chat'+q,'_blank')||(location.href='/chat'+q)}
+async function refreshUserFlags(){
+  try{const f=await api('/api/users/flags');window.__flags=f.flags||{};
+    document.querySelectorAll('#userTable tr[data-uid]').forEach(tr=>{
+      const st=window.__flags[String(tr.getAttribute('data-uid'))]||{};
+      const cell=tr.querySelector('td');if(!cell)return;
+      let mark=cell.querySelector('[data-flagmark]');
+      const txt=(st.blocked?'⛔':'')+(st.muted?'🤫':'');
+      if(!txt){if(mark)mark.remove();return}
+      if(!mark){mark=document.createElement('small');mark.setAttribute('data-flagmark','1');mark.className='muted';mark.style.display='block';cell.appendChild(mark)}
+      mark.textContent=txt+(st.blocked&&st.blocked_until?' تا '+fmtDT(st.blocked_until):'');
+    });
+  }catch(e){}
+}
+function flagHtml(st){
+  const bits=[];
+  if(st&&st.blocked)bits.push('<span class="badge bad">⛔ بلاک'+(st.blocked_until?' تا '+fmtDT(st.blocked_until):' (همیشگی)')+(st.reason?' · '+escA(st.reason):'')+'</span>');
+  if(st&&st.muted)bits.push('<span class="badge warn">🤫 میوت'+(st.muted_until?' تا '+fmtDT(st.muted_until):' (همیشگی)')+'</span>');
+  if(!bits.length)bits.push('<span class="badge">✅ بدون محدودیت</span>');
+  return bits.join(' ');
+}
+async function loadUserFlags(id){
+  const box=document.getElementById('flagBox');if(!box)return;
+  try{
+    const d=await api('/api/users/flags?ids='+encodeURIComponent(id));
+    const st=(d.flags||{})[String(id)]||{};USER_FLAGS[String(id)]=st;
+    const notes=st.notes||[];
+    box.innerHTML='<div style="margin-bottom:8px">'+flagHtml(st)+'</div>'+
+      (notes.length?notes.slice(0,5).map(n=>'<div class="row"><span>'+escA(n.text).replace(/\n/g,'<br>')+'<small class="muted" style="display:block">'+fmtDT(n.at)+(n.by?' · '+escA(n.by):'')+'</small></span></div>').join(''):'<p class="muted" style="margin:0">یادداشتی ثبت نشده.</p>');
+  }catch(e){box.innerHTML='<p class="muted">❌ '+escA(e.message)+'</p>'}
+}
+async function setUserFlag(id,action){
+  const minsEl=document.getElementById('flagMins'),reaEl=document.getElementById('flagReason'),noteEl=document.getElementById('userNote');
+  const body={id:String(id),action,mins:minsEl&&minsEl.value?Number(minsEl.value):0,reason:reaEl?reaEl.value.trim():''};
+  if(action==='note'){body.note=noteEl?noteEl.value:'';if(!String(body.note).trim())return toast('اول یادداشت را بنویس')}
+  try{
+    const d=await api('/api/users/flags',{method:'POST',body:JSON.stringify(body)});
+    if(noteEl)noteEl.value='';if(reaEl)reaEl.value='';
+    toast(action==='block'?'⛔ کاربر بلاک شد':action==='mute'?'🤫 کاربر میوت شد':action==='note'?'💾 یادداشت ثبت شد':'✅ محدودیت برداشته شد');
+    const box=document.getElementById('flagBox');
+    if(box&&d.state){const notes=d.notes||[];box.innerHTML='<div style="margin-bottom:8px">'+flagHtml(d.state)+'</div>'+
+      (notes.length?notes.slice(0,5).map(n=>'<div class="row"><span>'+escA(n.text).replace(/\n/g,'<br>')+'<small class="muted" style="display:block">'+fmtDT(n.at)+(n.by?' · '+escA(n.by):'')+'</small></span></div>').join(''):'<p class="muted" style="margin:0">یادداشتی ثبت نشده.</p>');}
+    loadUsers(1);
+  }catch(e){toast(e.message)}
+}
+function closeUserModal(){document.getElementById('userModal').classList.remove('on')}
+function tgOpenUser(id){window.open('tg://user?id='+encodeURIComponent(id),'_blank')||toast('تلگرام باز نشد — آیدی را کپی کن')
+}
+function copyText(t){try{navigator.clipboard.writeText(String(t));toast('📋 کپی شد')}catch(e){toast('کپی نشد')}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCaptionModal();closeUserModal();if(typeof closeCtx==='function')closeCtx()}});
+// بستن مودال‌ها با کلیک روی پس‌زمینه
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){if(m.id==='captionModal')closeCaptionModal();else m.classList.remove('on');}}));
+
+let __ut;function debouncedUsers(){clearTimeout(__ut);__ut=setTimeout(()=>loadUsers(1),380)}
+search.oninput=debouncedUsers;
+const userSortEl=document.getElementById('userSort');if(userSortEl)userSortEl.onchange=()=>loadUsers(1);
+const userCountryEl=document.getElementById('userCountry');if(userCountryEl)userCountryEl.onchange=()=>loadUsers(1);
+
+async function loadContract(){try{const d=await api('/api/contract');CUR_CONTRACT=d.contract||null;if(d.server_now)SERVER_OFFSET=d.server_now-Date.now();if(d.tz_label)TZ_LABEL=d.tz_label;const el=document.getElementById('contractView');if(!d.contract){el.innerHTML='<div class="empty">قرارداد فعالی وجود ندارد.</div>'}else{const c=d.contract;const st=contractStatus(c);el.innerHTML='<p><span class="badge '+st.cls+'" id="contractViewSt">'+st.label+'</span> <span class="badge">'+fa(c.days||0)+' روز</span></p><h3 id="contractViewCd">'+(c.active?cdText(c.remaining_ms):(c.pending?'تا شروع: '+cdText(Math.max(0,(c.start_ms||0)-sNow())):'متوقف'))+'</h3><p class="muted">📅 شروع: '+fmtDT(c.start_at)+'<br>'+(c.pending?'⏳ ':'⛔ ')+'پایان: '+fmtDT(c.end_at)+(TZ_LABEL?'<br>🕐 همه‌ی زمان‌ها به وقتِ '+TZ_LABEL:'')+(c.deactivated_at&&!c.active?'<br>⏹ غیرفعال‌سازی: '+fmtDT(c.deactivated_at):'')+'</p>'}syncPreset();previewEnd();tickCountdown()}catch(e){toast(e.message)}}
+async function saveContract(){try{const days=Math.floor(Number(duration.value));if(!Number.isFinite(days)||days<1||days>3650)return toast('تعداد روز باید بین ۱ تا ۳۶۵۰ باشد');const startAt=start.value?new Date(start.value).toISOString():null;const d=await api('/api/contract',{method:'POST',body:JSON.stringify({days,start_at:startAt})});start.value='';toast(d.contract&&d.contract.end_at?'قرارداد ثبت شد ✅ پایان دقیق: '+fmtDT(d.contract.end_at):'قرارداد ثبت شد ✅');loadContract();load()}catch(e){toast(e.message)}}
+async function cancelContract(){try{if(!confirm('قرارداد لغو شود؟\nربات بلافاصله برای کاربران غیرفعال می‌شود و تایمر متوقف می‌گردد.'))return;await api('/api/contract',{method:'POST',body:JSON.stringify({action:'cancel'})});toast('قرارداد لغو شد و ربات غیرفعال شد');loadContract();load()}catch(e){toast(e.message)}}
+async function loadAdmins(){try{const d=await api('/api/admins');const rows=d.admins||[];adminList.innerHTML=rows.length?rows.map(a=>`<div class="row"><span>${a.role==='owner'?'مالک':'ادمین'} <span class="badge ${a.role==='owner'?'warn':''}">${a.role}</span>${a.source==='env'?' <span class="badge">ثابت در Env</span>':''}<br><small class="muted">${a.id}${a.name?' · '+esc(a.name):''}${a.username?' · @'+esc(a.username):''}${a.role!=='owner'?(a.seen===false?' · ⚠️ هنوز /start نزده (نوتیف نمی‌رسد)':' · ✅ پیام‌رسانی فعال'):''}</small></span><span>${a.can_remove?'<button class="btn danger" onclick="removeAdmin(\''+a.id+'\')">🗑 حذف</button>':'<span class="muted" style="font-size:11px">غیرقابل حذف</span>'}</span></div>`).join(''):'<div class="empty">مدیری ثبت نشده است.</div>'}catch(e){toast(e.message)}}
+async function removeAdmin(id){try{if(!confirm('مدیر '+id+' حذف شود؟\nدسترسی پنل، کیبورد مدیریت و نوتیف‌های او قطع می‌شود.'))return;const d=await api('/api/admins',{method:'POST',body:JSON.stringify({id,action:'remove'})});toast(d.notified===false?'مدیر حذف شد ⚠️ اما پیامش هنوز نرفت — در صف می‌ماند تا برسد':'مدیر حذف شد و به او خبر داده شد ✅');loadAdmins()}catch(e){toast(e.message)}}
+async function addAdmin(){try{const id=adminId.value.trim();if(!/^-?\d+$/.test(id))return toast('آیدی عددی معتبر وارد کن');const d=await api('/api/admins',{method:'POST',body:JSON.stringify({id,action:'add'})});adminId.value='';toast(d.notified===false?'مدیر اضافه شد ⚠️ اما پیامش هنوز نرفت — در صف میماند تا برسد (اگر /start نزده، باید یکبار بزند)':'مدیر اضافه شد؛ پیام تبریک + کیبورد برایش رفت ✅');loadAdmins()}catch(e){toast(e.message)}}
+/* ---------- 📣 پیام همگانی: صف + زمان‌بندی + پیش‌نمایش ---------- */
+const BC_LABEL={all:'همه اعضا',admins:'ادمین‌ها',members:'اعضای عادی'};
+let BC_JOBS=[],BC_TICK=null;
+const bcBody=document.getElementById('body');
+if(bcBody)bcBody.addEventListener('input',()=>{const n=bcBody.value.trim().length;const el=document.getElementById('bcCount');if(el)el.textContent='('+fa(n)+' کاراکتر'+(n>3900?' ⚠️ حداکثر ۳۹۰۰':'')+')'});
+async function broadcast(){
+  const text=(document.getElementById('body').value||'').trim();
+  if(!text)return toast('متن پیام خالی است');
+  if(text.length>3900)return toast('⚠️ متن طولانی است (حداکثر ۳۹۰۰ کاراکتر)');
+  const target=document.getElementById('audience').value;
+  const country=(document.getElementById('bcCountry').value||'').trim();
+  const sched=(document.getElementById('bcSchedule').value||'').trim();
+  const who=BC_LABEL[target]||'اعضا';
+  const extra=country?(' · کشور '+country):'';
+  if(sched&&!confirm('ارسال در زمان '+sched+' (به وقتِ مرورگر تو) زمان‌بندی شود؟\n\nنیاز به فعال بودنِ Triggers (cron) روی ورکر دارد.'))return;
+  if(!sched&&!confirm('پیام برای '+who+extra+' ارسال شود؟'))return;
+  try{
+    const d=await api('/api/broadcast',{method:'POST',body:JSON.stringify({text,target,country,scheduled_at:sched?new Date(sched).toISOString():null})});
+    if(d.mode==='scheduled')toast('⏳ پیام زمان‌بندی شد (شناسهٔ '+fa(d.job_id)+')');
+    else if(d.mode==='queue')toast('📤 صف ساخته شد — در حال ارسالِ تکه‌تکه');
+    else toast('✅ ارسال شد: '+fa(d.sent)+' موفق · '+fa(d.failed)+' خطا · '+fa(d.skipped||0)+' ردشده');
+    loadBroadcastJobs();
+  }catch(e){toast(e.message)}
+}
+async function broadcastPreview(){
+  const text=(document.getElementById('body').value||'').trim();
+  if(!text)return toast('اول متن را بنویس');
+  try{const d=await api('/api/broadcast',{method:'POST',body:JSON.stringify({text,action:'preview'})});toast(d.ok?'🧪 پیش‌نمایش در چتِ خودت ارسال شد':'❌ '+(d.detail||'ارسال نشد'))}
+  catch(e){toast(e.message)}
+}
+async function loadBroadcastJobs(){
+  const el=document.getElementById('bcJobs');if(!el)return;
+  try{
+    const d=await api('/api/broadcast/jobs');BC_JOBS=d.jobs||[];
+    if(!BC_JOBS.length){el.innerHTML='<div class="empty">هنوز کاری ثبت نشده است.</div>';return}
+    el.innerHTML=BC_JOBS.map(j=>{
+      const total=Math.max(1,Number(j.total||0));
+      const done=Number(j.sent||0)+Number(j.failed||0)+Number(j.skipped||0);
+      const pct=Math.min(100,Math.round(done/total*100));
+      const st={queued:['در صف','warn'],running:['در حال ارسال',''],done:['تمام شد',''],failed:['نیمه‌کاره/لغو','danger']}[j.status]||[j.status,'warn'];
+      return `<div class="audit-item"><div>
+        <b>#${fa(j.id)} <span class="badge ${st[1]}">${st[0]}</span></b>
+        <small>${(j.text||'').slice(0,90).replace(/&/g,'&amp;').replace(/</g,'&lt;')}${(j.text||'').length>90?'…':''}</small>
+        <small>👥 ${BC_LABEL[j.target]||j.target}${j.country_id?' · 🌍 '+escA(j.country_id):''} · 🕒 ${j.scheduled_at?fmtDT(j.scheduled_at):'همین حالا'}</small>
+        <div class="prog" style="margin-top:7px"><i style="width:${pct}%"></i></div>
+        <small>✅ ${fa(j.sent)} · ⚠️ ${fa(j.failed)} · ⏭ ${fa(j.skipped||0)} از ${fa(total)}</small>
+      </div><div style="display:flex;flex-direction:column;gap:6px">
+        ${j.status==='queued'||j.status==='running'?'<button class="mini" onclick="runBroadcastJob('+j.id+')">⏩ ادامه</button><button class="mini" onclick="abortBroadcastJob('+j.id+')">⛔ توقف</button>':''}
+      </div></div>`;
+    }).join('');
+    const active=BC_JOBS.some(j=>j.status==='running'||j.status==='queued');
+    clearTimeout(BC_TICK);
+    if(active)BC_TICK=setTimeout(loadBroadcastJobs,3000);
+  }catch(e){el.innerHTML='<div class="empty">❌ '+escA(e.message)+'</div>'}
+}
+async function runBroadcastJob(id){try{const d=await api('/api/broadcast/run',{method:'POST',body:JSON.stringify({job_id:id})});toast('⏩ ادامهٔ ارسال: '+fa(d.sent||0)+' ارسال‌شده');loadBroadcastJobs()}catch(e){toast(e.message)}}
+async function abortBroadcastJob(id){if(!confirm('این کار متوقف شود؟'))return;try{await api('/api/broadcast/abort',{method:'POST',body:JSON.stringify({job_id:id})});toast('⛔ متوقف شد');loadBroadcastJobs()}catch(e){toast(e.message)}}
+
+// ==================== 🌐 مانیتور ظرفیت CISIA
+async function loadSiteWatch(){
+  const el=document.getElementById('swView');if(!el)return;
+  el.innerHTML='<p class="muted">در حال بارگذاری…</p>';
+  try{
+    const d=await api('/api/sitewatch');
+    if(!d||!d.ok){el.innerHTML='<p class="badge bad">❌ '+escA(d&&d.error||'خطا')+'</p>';return}
+    const s=d.status||{};
+    const cfg=d.config||{};
+    const avail=(s.available||[]);
+    let h='<div style="display:grid;gap:8px;margin-bottom:10px">';
+    h+='<div><span class="muted">آخرین بررسی:</span> '+(s.last_check?new Date(s.last_check).toLocaleString('fa-IR'):'—')+'</div>';
+    h+='<div><span class="muted">بعدی:</span> '+(s.next_check?new Date(s.next_check).toLocaleString('fa-IR'):'—')+'</div>';
+    if(s.last_error)h+='<div><span class="badge bad">خطا:</span> '+escA(s.last_error)+'</div>';
+    h+='</div>';
+    if(avail.length){
+      h+='<p style="margin:10px 0 6px"><b>ظرفیت‌های باز (@HOME):</b></p><div style="display:grid;gap:6px">';
+      for(const a of avail){
+        h+='<div class="card" style="padding:10px"><b>'+escA(a.uni||a.university||'—')+'</b> · '+escA(a.type||'')+'<br><small class="muted">تاریخ: '+escA(a.date||'—')+' · ظرفیت: <b style="color:var(--a)">'+fa(a.seats||0)+'</b></small></div>';
+      }
+      h+='</div>';
+    }else{
+      h+='<p class="muted" style="margin:10px 0">فعلاً ظرفیت باز برای @HOME ثبت نشده است.</p>';
+    }
+    if(cfg.url)h+='<p class="muted" style="font-size:11px;margin-top:8px">سایت: '+escA(cfg.url)+'</p>';
+    el.innerHTML=h;
+  }catch(e){el.innerHTML='<p class="badge bad">❌ '+escA(e.message)+'</p>'}
+}
+async function siteWatchCheckNow(){
+  toast('🔍 در حال بررسی…');
+  try{const d=await api('/api/sitewatch',{method:'POST',body:JSON.stringify({action:'check'})});if(d&&d.ok){toast('✅ بررسی انجام شد');loadSiteWatch()}else{toast('⚠️ '+(d&&d.error||'خطا'))}}catch(e){toast(e.message)}
+}
+async function siteWatchBroadcastNow(){
+  if(!confirm('ظرفیت‌های فعلی به همه کاربران ارسال شود؟'))return;
+  toast('📣 در حال ارسال…');
+  try{const d=await api('/api/sitewatch',{method:'POST',body:JSON.stringify({action:'broadcast_now'})});if(d&&d.ok){toast('✅ ارسال شد');loadSiteWatch()}else{toast('⚠️ '+(d&&d.error||'خطا'))}}catch(e){toast(e.message)}
+}
+async function siteWatchReset(){
+  if(!confirm('حافظه مانیتور ریست شود؟ (دفعه بعد دوباره به همه خبر می‌دهد)'))return;
+  try{const d=await api('/api/sitewatch',{method:'POST',body:JSON.stringify({action:'reset'})});if(d&&d.ok){toast('✅ ریست شد');loadSiteWatch()}else{toast('⚠️ '+(d&&d.error||'خطا'))}}catch(e){toast(e.message)}
+}
+
+// ==================== Content Editor (درختیِ مرحله‌به‌مرحله) ====================
+let CONTENT_DATA = null;
+let VIEW_PATH = null;      // مسیری که داریم محتوایش را می‌بینیم (null = کارت‌های بخش‌ها)
+let EDIT_PATH = null;      // مسیری که داریم ویرایش می‌کنیم (null = حالت لیست)
+let EDIT_META = [];
+let EDIT_KIND = null;
+let ACTIVE_ROOT = null;
+
+const CONTENT_ROOT_LABELS = {
+  countries: '🌍 کشورها',
+  scholarships: '💰 بورسیه‌ها',
+  documents: '📄 متن مدارک',
+  documentFiles: '📎 فایل‌های مدارک',
+  universitiesByCountry: '🎓 دانشگاه‌ها و رشته‌ها',
+  botProfile: '🪪 متن‌های بات'
+};
+const CONTENT_SECTION_META = {
+  countries: {icon:'🌍', title:'کشورها', description:'افزودن کشور، تغییر نام، پرچم و اطلاعاتی که کاربر می‌بیند.'},
+  scholarships: {icon:'💰', title:'بورسیه‌ها', description:'ویرایش توضیحات و افزودن گزینه‌های بورسیه در منوی بات.'},
+  documents: {icon:'📄', title:'متن مدارک', description:'متن مدارک موردنیاز برای هر گروه از کاربران.'},
+  documentFiles: {icon:'📎', title:'فایل‌های مدارک', description:'یادداشت و فایل‌های قابل ارسال برای هر بخش مدارک.'},
+  universitiesByCountry: {icon:'🎓', title:'دانشگاه‌ها و رشته‌ها', description:'دانشگاه، اطلاعات، عکس‌ها و رسانه‌های هر مقطع.'}
+};
+const MEDIA_ARRAY_NAMES = ['photos','programs','files','media','images','videos','audios'];
+const MEDIA_ICONS = { photo:'🖼', video:'🎬', animation:'🎞', audio:'🎵', document:'📄' };
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function cloneValue(v){return v===undefined?undefined:JSON.parse(JSON.stringify(v))}
+function getClientPath(path){let v=CONTENT_DATA;for(const part of path||[]){if(v==null)return undefined;v=v[part]}return v}
+function pathName(path){
+  if(!path||!path.length)return '';
+  const key=path[path.length-1];
+  if(path.length===1)return CONTENT_ROOT_LABELS[key]||key;
+  const val=getClientPath(path);
+  if(isAutoMediaPath(path))return '🖼 رسانه‌ها (آلبوم)';
+  // 🏷 نامِ فارسیِ کشور به‌جای آیدی خام در مسیرِ دانشگاه‌ها (universitiesByCountry/italy → 🇮🇹 ایتالیا)
+  if(path[0]==='universitiesByCountry'&&path.length===2){
+    const c=getClientPath(['countries',key]);
+    if(c&&c.name)return (c.flag?c.flag+' ':'')+c.name;
+  }
+  // 🏷 برچسب‌های خاصِ زیرشاخه‌ها — باید قبل از شاخه‌ی عمومی بررسی شوند تا عنوانِ فارسی
+  //    نشان داده شود (قبلاً این برچسب‌ها بعد از return زودهنگام می‌ماندند و کلیدِ انگلیسی خام دیده می‌شد)
+  if(/^(bachelor|master|phd)$/.test(key))return {bachelor:'🎓 کارشناسی',master:'🎓 ارشد',phd:'🎓 دکترا'}[key];
+  if(key==='universities')return '🎓 دانشگاه‌ها';
+  if(key==='sections'&&path[0]==='scholarships')return '🧩 زیربخش‌ها';
+  if(key==='info'&&path[0]==='universitiesByCountry')return '🖼 عکس و کپشن اطلاعات دانشگاه';
+  if(/^photos$/.test(key))return '🖼 عکس‌ها';
+  if(/^files$/.test(key))return '📎 فایل‌ها';
+  if(/^programs$/.test(key))return '🎓 لیست رشته‌ها';
+  if(/^[a-z][a-z0-9_]*$/i.test(key)&&CONTENT_SECTION_META[path[0]]){
+    const meta={
+      countries:['🌍','کشور'],scholarships:['💰','بورسیه'],documents:['📄','مدارک'],
+      documentFiles:['📎','بسته فایل'],universitiesByCountry:['🎓','بخش']
+    }[path[0]];
+    if(meta)return meta[0]+' '+friendlyNodeName(key,val,path);
+  }
+  if(key==='name')return '🏷 نام';
+  if(key==='title')return '🏷 عنوان';
+  if(key==='note')return '📝 یادداشت';
+  if(key==='explanation')return '📝 توضیحات';
+  if(key==='body')return '📝 متن';
+  if(key==='flag')return '🚩 پرچم';
+  if(key==='enabled')return '✅ فعال';
+  return friendlyNodeName(key,val,path);
+}
+function friendlyNodeName(key,val,path){
+  if(val&&typeof val==='object'&&!Array.isArray(val)){
+    if(val.flag&&val.name)return `${val.flag} ${val.name}`;
+    if(val.name)return String(val.name);
+    if(val.title)return String(val.title);
+  }
+  if(Array.isArray(val))return key;
+  if(/^\d+$/.test(String(key)))return `آیتم ${Number(key)+1}`;
+  return String(key);
+}
+function valueTag(val){
+  if(Array.isArray(val))return `${val.length} مورد`;
+  if(val&&typeof val==='object')return `${Object.keys(val).length} بخش`;
+  if(typeof val==='boolean')return val?'فعال':'غیرفعال';
+  const t=String(val==null?'':val).replace(/\s+/g,' ').trim();
+  return t.length>40?t.slice(0,40)+'…':(t||'—');
+}
+// 🎓 مسیرِ «اینفو»ی دانشگاه — فقط عکس با کپشن (حتی اگر مقدار فعلی‌اش رشته باشد)
+function isUniInfoPath(path){
+  return !!path && path.length===5 && path[0]==='universitiesByCountry'
+    && path[2]==='universities' && path[4]==='info';
+}
+// 🖼 «رسانه‌های آلبومی» هر بخش: countries/<id>/media، scholarships/<id>/media، documents/<id>/media
+//    حتی وقتی هنوز هیچ فایلی آپلود نشده (مقدار undefined) این مسیر یک لیستِ رسانه است.
+function isAutoMediaPath(path){
+  const p=(Array.isArray(path)?path:[]).map(x=>String(x));
+  if (p.length===3 && p[2]==='media' && ['countries','scholarships','documents'].includes(p[0])) return true;
+  // 🧩 لیستِ رسانه‌ی زیربخش‌های بورسیه (هر سطح): scholarships/X/sections/Y[/sections/Z]/media
+  return p.length>=5 && p[0]==='scholarships' && p[p.length-1]==='media' && p.includes('sections');
+}
+function isMediaPath(path){
+  const p=(path||[]).map(x=>String(x).toLowerCase());
+  const last=p[p.length-1];
+  if(!Array.isArray(path)) return false;
+  // اینفوِ دانشگاه: فقط عکس + کپشن (مستقل از شکل فعلیِ داده)
+  if(isUniInfoPath(path)) return true;
+  // آلبومِ کشور/بورسیه/مدارک: همیشه لیستِ رسانه است (در بات بدون کپشن نمایش داده می‌شود)
+  if(isAutoMediaPath(path)) return true;
+  // info and programs[*] can contain media with captions
+  if(path.length>=3&&path[0]==='universitiesByCountry'&&path[2]==='universities'&&path[4]==='info') return true;
+  if(path.length>=4&&path[0]==='universitiesByCountry'&&path[2]==='universities'&&path[4]==='programs'&&['bachelor','master','phd'].includes(last)) return true;
+  return Array.isArray(getClientPath(path)) && (MEDIA_ARRAY_NAMES.includes(last)||p.includes('files'));
+}
+function contentSectionCount(root,value){
+  if(!value||typeof value!=='object')return 0;
+  if(root==='universitiesByCountry')return Object.values(value).reduce((sum,group)=>sum+Object.keys((group&&group.universities)||{}).length,0);
+  return Object.keys(value).length;
+}
+function contentMediaUrl(path,i){
+  return '/api/content/media-preview?path='+encodeURIComponent(JSON.stringify(path))+'&i='+i+'&'+q.replace(/^\?/,'');
+}
+
+function renderContentSectionCards(){
+  const el=document.getElementById('contentSectionCards');if(!el)return;
+  const roots=Object.keys(CONTENT_SECTION_META);
+  el.innerHTML=roots.map(root=>{
+    const meta=CONTENT_SECTION_META[root],count=contentSectionCount(root,CONTENT_DATA&&CONTENT_DATA[root]);
+    const unit=root==='universitiesByCountry'?'دانشگاه':'آیتم';
+    return `<button class="content-section-card" data-content-root="${root}"><span class="section-icon">${meta.icon}</span><span class="section-copy"><b>${meta.title}</b><small>${meta.description}</small></span><span class="section-count">${count} ${unit}</span><span class="section-arrow">‹</span></button>`;
+  }).join('');
+  el.onclick=function(event){const card=event.target.closest('[data-content-root]');if(card)enterPath([card.dataset.contentRoot]);};
+}
+
+function showContentHome(){
+  VIEW_PATH=null;EDIT_PATH=null;ACTIVE_ROOT=null;
+  document.getElementById('contentSectionHome').style.display='block';
+  document.getElementById('contentSectionView').style.display='none';
+  document.getElementById('contentAddBtn').style.display='none';
+}
+
+function renderCrumb(){
+  const el=document.getElementById('contentCrumb');if(!el)return;
+  const base=VIEW_PATH&&VIEW_PATH.length?VIEW_PATH:[];
+  const parts=[];
+  parts.push(`<button onclick="showContentHome()">🏠 بخش‌ها</button>`);
+  let acc=[];
+  base.forEach((seg,i)=>{
+    acc=acc.concat([seg]);
+    const p=acc.slice();
+    const last=i===base.length-1;
+    parts.push(`<span class="sep">/</span>`);
+    parts.push(last
+      ? `<span class="cur">${esc(pathName(p))}</span>`
+      : `<button onclick="enterPath(${JSON.stringify(p).replace(/"/g,'&quot;')})">${esc(pathName(p))}</button>`);
+  });
+  el.innerHTML=parts.join('');
+}
+
+function enterPath(path){
+  EDIT_PATH=null;
+  VIEW_PATH=(Array.isArray(path)?path:[]).slice();
+  ACTIVE_ROOT=VIEW_PATH[0]||null;
+  document.getElementById('contentSectionHome').style.display='none';
+  const view=document.getElementById('contentSectionView');view.style.display='block';
+  const meta=CONTENT_SECTION_META[ACTIVE_ROOT];
+  document.getElementById('contentSectionTitle').textContent=(meta?meta.icon+' '+meta.title:'بخش');
+  document.getElementById('contentSectionDescription').textContent=meta?meta.description:'';
+  document.getElementById('contentAddBtn').style.display=(VIEW_PATH&&VIEW_PATH.length)?'inline-flex':'none';
+  document.getElementById('contentEditView').style.display='none';
+  document.getElementById('contentDirView').style.display='block';
+  renderCrumb();
+  renderDir();
+}
+
+function canAddHere(path){
+  if(!path||path.length<1)return false;
+  const root=path[0];
+  if(root==='countries'&&path.length===1)return true;              // افزودن کشور
+  if(root==='scholarships'&&path.length===1)return true;          // افزودن بورسیه
+  if(root==='documents'&&path.length===1)return true;             // افزودن متن مدارک
+  if(root==='universitiesByCountry'&&path.length===2)return true; // داخل یک کشور: افزودن دانشگاه
+  if(root==='universitiesByCountry'&&path.length===3&&path[2]==='universities')return true; // خودِ لیست دانشگاه‌ها: افزودن دانشگاه
+  // 🧩 داخل «زیربخش‌ها»ی بورسیه (رزومه وینرها/مدارک/لیست دانشگاه‌ها و…): افزودن زیربخش جدید در هر سطح
+  if(root==='scholarships'&&String(path[path.length-1])==='sections')return true;
+  return false;
+}
+
+function renderDir(){
+  const list=document.getElementById('contentDirList');
+  const title=document.getElementById('dirTitle');
+  const sub=document.getElementById('dirSub');
+  const value=getClientPath(VIEW_PATH);
+  title.textContent=pathName(VIEW_PATH);
+  document.getElementById('contentAddBtn').style.display=canAddHere(VIEW_PATH)?'inline-flex':'none';
+
+  if(value===undefined&&isMediaPath(VIEW_PATH)){
+    openEdit(VIEW_PATH);return;
+  }
+  if(value===undefined){list.innerHTML='<div class="empty">این بخش وجود ندارد.</div>';sub.textContent='';return;}
+  if(isMediaPath(VIEW_PATH)){
+    openEdit(VIEW_PATH);return;
+  }
+  if(value===null||typeof value!=='object'){
+    openEdit(VIEW_PATH);return;
+  }
+  const isArr=Array.isArray(value);
+  const media=isMediaPath(VIEW_PATH);
+  sub.textContent=media
+    ? '🖼 رسانه‌های این بخش — آلبومی در بات نمایش داده می‌شوند. برای افزودن از دکمه‌ی پایین استفاده کن.'
+    : isArr
+      ? 'هر آیتم را برای دیدن/ویرایش انتخاب کن.'
+      : 'یک زیربخش را برای ورود انتخاب کن، یا روی ✏️ برای ویرایش همین شاخه بزن.';
+
+  const entries=isArr?value.map((v,i)=>[String(i),v]):Object.entries(value).filter(([k])=>!((VIEW_PATH[0]==='universitiesByCountry'&&VIEW_PATH[2]==='universities')&&String(k).toLowerCase()==='photos'));
+  if(!entries.length){
+    list.innerHTML=media
+      ? '<div class="empty">هنوز رسانه‌ای اضافه نشده — از دکمه‌ی ➕ افزودن یا دکمه‌ی آپلود پایین استفاده کن 📤</div>'
+      : '<div class="empty">این بخش خالی است.</div>';
+    if(media){openEdit(VIEW_PATH);}
+    return;
+  }
+
+  let html='';
+  const isUniObject=!isArr&&VIEW_PATH[0]==='universitiesByCountry'&&VIEW_PATH.length===4&&VIEW_PATH[2]==='universities';
+  if(!isArr){
+    const scalarKeys=entries.filter(([k,v])=>(v===null||typeof v!=='object')&&!(isUniObject&&k==='info'));
+    if(scalarKeys.length){
+      html+=`<button class="dir-row scalar" onclick="openEdit(${JSON.stringify(VIEW_PATH).replace(/"/g,'&quot;')})">
+        <span class="dir-ico">✏️</span>
+        <span class="dir-body"><b>ویرایش متن‌ها و تنظیم‌های همین بخش</b><small>${scalarKeys.length} فیلد متنی/عددی (${scalarKeys.slice(0,4).map(([k])=>k).join('، ')}${scalarKeys.length>4?'، …':''})</small></span>
+        <span class="dir-go">‹</span></button>`;
+    }
+  }
+  const autoMediaRoot=['countries','scholarships','documents'].includes(VIEW_PATH[0]);
+  // 🧩 برگه‌های زیربخش بورسیه (resume/docs/ملیت‌ها) هم ردیفِ آلبوم رسانه داشته باشند
+  const secMedia=!isArr&&VIEW_PATH[0]==='scholarships'&&VIEW_PATH.length>=4&&Array.isArray(getClientPath(VIEW_PATH.concat(['media'])));
+  if(!isArr&&((autoMediaRoot&&VIEW_PATH.length===2)||secMedia)){
+    const mPath=VIEW_PATH.concat(['media']);
+    const mVal=getClientPath(mPath);
+    const mArr=Array.isArray(mVal)?mVal:[];
+    const mCount=mArr.filter(e=>e&&configuredIdOf(e)&&!String(configuredIdOf(e)).includes('آیدی_')).length;
+    html+=`<button class="dir-row" onclick="enterPath(${JSON.stringify(mPath).replace(/"/g,'&quot;')})">
+      <span class="dir-ico">🖼</span>
+      <span class="dir-body"><b>${esc(pathName(mPath))}</b><small>${mCount?('✅ '+fa(mCount)+' رسانه آپلود شده — در بات آلبومی و بدون کپشن نمایش داده می‌شود'):'هنوز عکس/ویدیویی آپلود نشده — بفرست تا در بات آلبومی نمایش داده شود'}</small></span>
+      <span class="dir-go">‹</span>
+    </button>`;
+    for(let i=0;i<entries.length;i++){ if(entries[i][0]==='media'){ entries.splice(i,1); break; } }
+  }
+
+  if(isUniObject){
+    const infoPath=VIEW_PATH.concat(['info']);
+    const infoVal=getClientPath(infoPath);
+    const infoArr=Array.isArray(infoVal)?infoVal:[];
+    const infoCount=infoArr.filter(e=>e&&(configuredIdOf(e))&&!String(configuredIdOf(e)).includes('آیدی_')).length;
+    html+=`<button class="dir-row" onclick="enterPath(${JSON.stringify(infoPath).replace(/"/g,'&quot;')})">
+      <span class="dir-ico">🖼</span>
+      <span class="dir-body"><b>${esc(pathName(infoPath))}</b><small>${infoCount?('✅ '+fa(infoCount)+' عکس آپلود شده'):'هنوز عکسی آپلود نشده — عکس بفرست و کپشن بگذار'}</small></span>
+      <span class="dir-go">‹</span>
+    </button>`;
+    for(let i=0;i<entries.length;i++){ if(entries[i][0]==='info'){ entries.splice(i,1); break; } }
+  }
+
+  html+=entries.map(([key,val])=>{
+    const childPath=VIEW_PATH.concat([key]);
+    const branch=val!==null&&typeof val==='object';
+    if(media&&Array.isArray(value)){
+      const fid=configuredIdOf(val),type=mediaKindOf(val);
+      const cap=mediaCaptionOf(val);
+      const prev=fid&&!String(fid).includes('آیدی_')
+        ? (type==='video'||type==='animation'
+            ? `<video src="${esc(contentMediaUrl(VIEW_PATH,Number(key)))}" muted preload="metadata"></video>`
+            : type==='photo'
+              ? `<img src="${esc(contentMediaUrl(VIEW_PATH,Number(key)))}" alt="" loading="lazy">`
+              : `<span class="g-file">${MEDIA_ICONS[type]||'📄'}</span>`)
+        : `<span class="g-file">${MEDIA_ICONS[type]||'📄'}</span>`;
+      return `<div class="dir-row media-row">
+        <span class="g-thumb">${prev}<span class="g-kind">${MEDIA_ICONS[type]||'📄'}</span></span>
+        <span class="dir-body"><b>رسانه ${Number(key)+1}</b><small>${esc(cap||(fid?String(fid).slice(0,28)+'…':'(بدون فایل معتبر)'))}</small></span>
+        <button class="dir-mini" onclick="event.stopPropagation();editCaptionByChildPath(${JSON.stringify(childPath).replace(/"/g,'&quot;')})">✏️ کپشن</button>
+        <button class="dir-del" title="حذف" onclick="event.stopPropagation();delItem(${JSON.stringify(childPath).replace(/"/g,'&quot;')})">🗑</button>
+      </div>`;
+    }
+    if(branch){
+      const ico=branchIcon(childPath,val);
+      // 🎓 ردیف‌های دانشگاه در لیست دانشگاه‌ها (و زیربخش‌های بورسیه در لیست «sections»): دکمه‌ی حذفِ مستقیم دارند
+      const isUniRow=(VIEW_PATH.length===3&&VIEW_PATH[0]==='universitiesByCountry'&&VIEW_PATH[2]==='universities')
+        ||(VIEW_PATH[0]==='scholarships'&&String(VIEW_PATH[VIEW_PATH.length-1])==='sections');
+      if(isUniRow){
+        return `<div class="dir-row" onclick="enterPath(${JSON.stringify(childPath).replace(/"/g,'&quot;')})">
+        <span class="dir-ico">${ico}</span>
+        <span class="dir-body"><b>${esc(pathName(childPath))}</b><small>${esc(valueTag(val))}</small></span>
+        <button class="dir-del" title="حذف ${VIEW_PATH[0]==='scholarships'?'زیربخش':'دانشگاه'}" onclick="event.stopPropagation();delItem(${JSON.stringify(childPath).replace(/"/g,'&quot;')})">🗑</button>
+        <span class="dir-go">‹</span>
+      </div>`;
+      }
+      return `<button class="dir-row" onclick="enterPath(${JSON.stringify(childPath).replace(/"/g,'&quot;')})">
+        <span class="dir-ico">${ico}</span>
+        <span class="dir-body"><b>${esc(pathName(childPath))}</b><small>${esc(valueTag(val))}</small></span>
+        <span class="dir-go">‹</span>
+      </button>`;
+    }
+    if(isArr){
+      return `<button class="dir-row scalar" onclick="openEdit(${JSON.stringify(childPath).replace(/"/g,'&quot;')})">
+        <span class="dir-ico">🔤</span>
+        <span class="dir-body"><b>${esc(pathName(childPath))}</b><small>${esc(valueTag(val))}</small></span>
+        <span class="dir-go">‹</span>
+      </button>`;
+    }
+    return '';
+  }).join('');
+
+  list.innerHTML=html;
+}
+function branchIcon(path,val){
+  const key=String(path[path.length-1]).toLowerCase();
+  if(key==='sections')return '🧩';
+  if(key==='media')return '🖼';
+  if(key==='photos')return '🖼';
+  if(key==='programs')return '🎓';
+  if(key==='info')return '📋';
+  if(key==='files')return '📎';
+  if(key==='universities')return '🎓';
+  if(key==='bachelor')return '🎓';
+  if(key==='master')return '🎓';
+  if(key==='phd')return '🎓';
+  if(Array.isArray(val))return '📚';
+  return '📁';
+}
+function configuredIdOf(e){return typeof e==='string'?e:(e&&(e.file_id||e.fileId)||'');}
+function mediaKindOf(e){
+  let t=(e&&typeof e==='object'&&e.type)||'';
+  if(['photo','video','document','audio','animation'].includes(t))return t;
+  return 'photo';
+}
+function mediaCaptionOf(e){return e&&typeof e==='object'&&e.caption?String(e.caption):'';}
+
+async function loadContentTree(rootToOpen=null){
+  try{
+    const d=await api('/api/content');
+    CONTENT_DATA=(d&&d.content&&typeof d.content==='object'&&!Array.isArray(d.content))?d.content:{};
+    renderContentSectionCards();
+    if(rootToOpen&&CONTENT_DATA[rootToOpen]!==undefined)enterPath([rootToOpen]);
+    else showContentHome();
+  }catch(e){
+    const cards=document.getElementById('contentSectionCards');
+    if(cards)cards.innerHTML='<div class="empty">خطا در خواندن محتوا: '+esc(e.message)+'</div>';
+    showContentHome();
+  }
+}
+
+// داده‌ی محتوا را بدون پریدن به ریشه، تازه می‌کند (بعد از آپلود/حذف/کپشن)
+async function refreshContentData(){
+  const d=await api('/api/content');
+  CONTENT_DATA=(d&&d.content&&typeof d.content==='object'&&!Array.isArray(d.content))?d.content:{};
+  renderContentSectionCards();
+}
+// بعد از هر تغییرِ رسانه: داده را تازه کن و به همان شاخه برگرد (نه ریشه)
+async function backToMedia(path){
+  await refreshContentData();
+  if(path&&path.length){enterPath(path.slice());}
+  else showContentHome();
+}
+
+function isLongField(key,value){return typeof value==='string'&&(value.length>100||['info','explanation','body','note','caption','summary'].includes(String(key)))}
+function addEditorField(label,value,meta){
+  const id='content_field_'+EDIT_META.length;const type=value===null?'string':typeof value;
+  EDIT_META.push({...meta,id,type});
+  let control;
+  if(type==='boolean')control=`<select id="${id}"><option value="true"${value?' selected':''}>فعال</option><option value="false"${value?'':' selected'}>غیرفعال</option></select>`;
+  else if(type==='number')control=`<input id="${id}" type="number" value="${esc(value)}">`;
+  else if(isLongField(label,value))control=`<textarea id="${id}">${esc(value)}</textarea>`;
+  else control=`<input id="${id}" value="${esc(value)}">`;
+  document.getElementById('editorFields').insertAdjacentHTML('beforeend',`<div class="field"><label>${esc(label)}</label>${control}</div>`);
+}
+
+function openEdit(path){
+  if(!path||!path.length)return toast('مسیر نامعتبر است');
+  const item=getClientPath(path);
+  // 🖼 لیستِ رسانه‌ی بخش‌ها حتی وقتی هنوز هیچ فایلی آپلود نشده (undefined) باز می‌شود
+  //    تا گالریِ خالی + فرمِ آپلود نمایش داده شود؛ بقیه‌ی مسیرهای نامعتبر همان پیام قبلی را می‌گیرند.
+  if(item===undefined&&!isMediaPath(path))return toast('این بخش دیگر وجود ندارد');
+  const uniInfo=isUniInfoPath(path);
+  const autoMedia=isAutoMediaPath(path);
+  // 🎓 اینفوِ دانشگاه و 🖼 لیستِ رسانه‌ی بخش‌ها (و رشته‌ها/فایل‌ها): «لیستِ رسانه» فرض می‌شوند حتی اگر
+  //    داده‌ی فعلی رشته‌ای/خالی/نساخته باشد
+  const isMediaList=isMediaPath(path);
+  const effItem=isMediaList?(Array.isArray(item)?item:[]):item;
+  EDIT_PATH=path.slice();EDIT_KIND=isMediaList?'array':Array.isArray(effItem)?'array':effItem&&typeof effItem==='object'?'object':'scalar';EDIT_META=[];
+  document.getElementById('contentDirView').style.display='none';
+  document.getElementById('contentEditView').style.display='block';
+  document.getElementById('contentNewItem').style.display='none';
+  document.getElementById('contentEditor').style.display='block';
+  document.getElementById('editorLabel').textContent='✏️ '+EDIT_PATH.map((p,i)=>i===0?(CONTENT_ROOT_LABELS[p]||p):pathName([p])).join(' › ');
+  document.getElementById('editorDeleteBtn').style.display=(EDIT_PATH.length>1)?'inline-flex':'none';
+  const fields=document.getElementById('editorFields');fields.innerHTML='';
+  const hint=document.getElementById('editorHint');
+  const mediaBox=document.getElementById('contentMediaBox');
+  const isMedia=EDIT_KIND==='array'&&isMediaPath(EDIT_PATH);
+  const noCaptionMedia=isMedia&&!uniInfo; // 🖼 همه‌جا آلبومِ بی‌کپشن، جز «اینفو»ی دانشگاه
+  mediaBox.style.display=isMedia?'block':'none';
+  // دکمه‌ی «ذخیره‌ی متن» برای اینفوِ دانشگاه معنا ندارد (فقط آپلود عکس)
+  document.getElementById('editorActionBtns').style.display=isMedia?'none':'flex';
+  // اینفوِ دانشگاه فقط عکس می‌پذیرد: انتخابگر نوع را پنهان کن و ورودی فایل را عکس‌محور کن
+  const mediaTypeSel=document.getElementById('contentMediaType');
+  mediaTypeSel.style.display=uniInfo?'none':'';
+  mediaTypeSel.value='';
+  const fileInput=document.getElementById('contentMediaFile');
+  fileInput.accept=uniInfo?'image/*':'image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx';
+  // فرم آپلود را در حالتِ اولیه بگذار (فایلی انتخاب‌نشده، کپشن خالی، دکمه غیرفعال)
+  fileInput.value='';
+  document.getElementById('contentMediaCaption').value='';
+  document.getElementById('mediaBoxTitle').textContent=uniInfo?'🖼 عکس و کپشنِ «اینفو» دانشگاه':'🖼 رسانه‌های این بخش (آلبوم)';
+  document.getElementById('mediaBoxHint').textContent=uniInfo
+    ?'عکس با کپشنش در بات زیرِ هم و در یک پیام (همراه با دکمه‌های انتخاب مقطع) نمایش داده می‌شود.'
+    :'عکس‌ها و ویدیوها در بات به‌صورت «آلبوم» (گروه‌های حداکثر ۱۰تایی) و بدون هیچ کپشنی نمایش داده می‌شوند.';
+  document.getElementById('mediaBoxHelp').textContent=uniInfo
+    ?'۱) عکس را انتخاب کن ← ۲) کپشن (متنِ اینفو) را بنویس ← ۳) «ذخیره و آپلود» را بزن. بعداً هم با دکمه‌ی ✏️ روی هر عکس می‌توانی کپشنش را عوض کنی.'
+    :'۱) فایل را انتخاب کن ← ۲) «ذخیره و آپلود» را بزن. کپشن فقط ذخیره می‌شود و در بات نشان داده نمی‌شود (جز «اینفو»ی دانشگاه که کپشن لازم دارد). فایل‌ها (PDF و…) چون در آلبوم جا نمی‌شوند، تک‌تک و با کپشنِ خودشان فرستاده می‌شوند.';
+  updateMediaFileInfo();
+
+  if(EDIT_KIND==='object'){
+    hint.textContent='فیلدهای متنی این بخش را ویرایش کن. زیرشاخه‌ها (دانشگاه‌ها، عکس‌ها و…) از لیست قبلی قابل دسترسی‌اند و دست‌نخورده می‌مانند.';
+    const entries=Object.entries(item).filter(([,v])=>v===null||typeof v!=='object');
+    entries.forEach(([key,value])=>addEditorField(key,value,{key}));
+    if(!entries.length)fields.innerHTML='<div class="array-empty">این شاخه فیلد متنی ندارد؛ از دکمه‌ی بازگشت به سراغ زیرشاخه‌ها برو.</div>';
+  }else if(EDIT_KIND==='array'){
+    if(isMedia){
+      hint.textContent=uniInfo
+        ? '🖼 «اینفو»ی دانشگاه فقط همین است: یک (یا چند) عکس با کپشن. عکس را آپلود کن و کپشنش را در همان‌جا بنویس — در بات، عکس با کپشن و دکمه‌های انتخاب مقطع در یک پیام نمایش داده می‌شود.'
+        : '🖼 رسانه‌های این بخش در بات به‌صورت «آلبوم» و بدون کپشن نمایش داده می‌شوند. می‌توانی آپلود کنی یا حذف کنی؛ کپشنِ ذخیره‌شده فقط برای یادداشتِ خودت است (در بات دیده نمی‌شود).';
+      renderGallery(effItem);
+    }else{
+      hint.textContent='هر ردیف یک آیتم از این لیست است.';
+      if(!item.length)fields.innerHTML='<div class="array-empty">این لیست خالی است.</div>';
+      item.forEach((value,index)=>{
+        if(value!==null&&typeof value==='object')addEditorField('آیتم '+(index+1),JSON.stringify(value,null,2),{index,mode:'json'});
+        else addEditorField('آیتم '+(index+1),value,{index});
+      });
+    }
+  }else{
+    hint.textContent='مقدار این فیلد را ویرایش کن.';
+    addEditorField('مقدار',item,{scalar:true});
+  }
+  renderCrumb();
+}
+
+function leaveEdit(){
+  EDIT_PATH=null;EDIT_META=[];
+  if(VIEW_PATH&&VIEW_PATH.length){
+    // 🖼 در لیست‌های رسانه (عکس/فایل/رشته‌ها)، رندرِ دوباره‌ی همان مسیر دوباره همین ویرایشگر را
+    //    باز می‌کند و دکمه‌ی «بازگشت» عملاً کار نمی‌کرد؛ پس یک شاخه بالاتر می‌رویم (مثلاً از «کارشناسی» به لیست مقاطع).
+    if(isMediaPath(VIEW_PATH)&&VIEW_PATH.length>1){enterPath(VIEW_PATH.slice(0,-1));return}
+    document.getElementById('contentEditView').style.display='none';
+    document.getElementById('contentDirView').style.display='block';
+    renderDir();
+  }else showContentHome();
+}
+
+function renderGallery(list){
+  const g=document.getElementById('mediaGallery');if(!g)return;
+  if(!list||!list.length){g.innerHTML='<div class="array-empty" style="grid-column:1/-1">هنوز عکسی آپلود نشده — اولین عکس را از دکمه‌ی زیر اضافه کن.</div>';return;}
+  g.innerHTML=list.map((entry,i)=>{
+    const fid=configuredIdOf(entry),type=mediaKindOf(entry),cap=mediaCaptionOf(entry);
+    const mediaInner=fid&&!String(fid).includes('آیدی_')
+      ? (type==='video'||type==='animation'
+          ? `<video src="${esc(contentMediaUrl(EDIT_PATH,i))}" muted preload="metadata"></video>`
+          : type==='photo'
+            ? `<img src="${esc(contentMediaUrl(EDIT_PATH,i))}" alt="" loading="lazy">`
+            : `<span class="g-file">${MEDIA_ICONS[type]||'📄'}</span>`)
+      : `<span class="g-file">${MEDIA_ICONS[type]||'📄'}</span>`;
+    return `<div class="g-item">
+      <div class="g-media">${mediaInner}<span class="g-kind">${MEDIA_ICONS[type]||'📄'} ${fa(i+1)}</span></div>
+      <div class="g-cap ${cap?'':'g-cap-empty'}">${cap?esc(cap):'(بدون کپشن)'}</div>
+      <div class="g-foot">
+        <button type="button" class="g-btn" onclick="editMediaCaption(${i})">✏️ کپشن</button>
+        <button type="button" class="g-btn g-del" onclick="deleteMedia(${i})">🗑 حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function deleteMedia(i){
+  if(!EDIT_PATH)return;
+  const path=EDIT_PATH.slice();
+  const list=getClientPath(path)||[];
+  if(!confirm('این عکس/رسانه حذف شود؟'))return;
+  const next=list.slice();next.splice(i,1);
+  try{
+    await api('/api/content',{method:'POST',body:JSON.stringify({action:'update',path,value:next})});
+    toast('🗑 حذف شد');
+    await backToMedia(path);
+  }catch(e){toast(e.message)}
+}
+// ===== مودالِ چندخطیِ ویرایش کپشن (اینترها و فاصله‌ها حفظ می‌شوند) =====
+let CAPTION_CTX=null; // {path:[...], index:number}
+function openCaptionModal(listPath,index){
+  const list=getClientPath(listPath)||[];
+  const entry=list[index];
+  if(entry===undefined)return toast('این رسانه دیگر وجود ندارد');
+  CAPTION_CTX={path:listPath.slice(),index};
+  const ta=document.getElementById('captionModalText');
+  ta.value=mediaCaptionOf(entry)||'';
+  document.getElementById('captionModal').classList.add('on');
+  setTimeout(()=>{ta.focus();},60);
+}
+function closeCaptionModal(){
+  document.getElementById('captionModal').classList.remove('on');
+  CAPTION_CTX=null;
+}
+async function saveCaptionFromModal(){
+  if(!CAPTION_CTX)return;
+  const {path,index}=CAPTION_CTX;
+  const cap=document.getElementById('captionModalText').value;
+  const list=getClientPath(path)||[];
+  const entry=list[index];
+  if(entry===undefined){closeCaptionModal();return toast('این رسانه دیگر وجود ندارد');}
+  const next=list.slice();
+  const fid=configuredIdOf(entry),type=mediaKindOf(entry);
+  next[index]=typeof entry==='object'?{...entry,caption:cap}:{type:type==='photo'?'':type,file_id:fid,caption:cap};
+  try{
+    await api('/api/content',{method:'POST',body:JSON.stringify({action:'update',path,value:next})});
+    toast('✅ کپشن ذخیره شد');
+    closeCaptionModal();
+    await backToMedia(path);
+  }catch(e){toast(e.message)}
+}
+// از روی کارتِ گالری (EDIT_PATH لیست رسانه است)
+async function editMediaCaption(i){
+  if(!EDIT_PATH)return;
+  openCaptionModal(EDIT_PATH.slice(),i);
+}
+// از روی لیستِ درختی (مسیر کاملِ آیتم = مسیر لیست + اندیس)
+function editCaptionByChildPath(childPath){
+  const idx=Number(childPath[childPath.length-1]);
+  if(!Number.isInteger(idx))return;
+  openCaptionModal(childPath.slice(0,-1),idx);
+}
+
+function readEditorValue(meta){
+  if(!meta||!meta.id)return undefined;
+  const el=document.getElementById(meta.id);if(!el)return undefined;
+  if(meta.mode==='json'){try{return JSON.parse(el.value)}catch(e){toast('JSON یکی از آیتم‌ها معتبر نیست');throw e}}
+  if(meta.type==='boolean')return el.value==='true';
+  if(meta.type==='number')return el.value===''?0:Number(el.value);
+  return el.value;
+}
+
+async function saveContentItem(){
+  if(!EDIT_PATH)return;
+  const original=getClientPath(EDIT_PATH);if(original===undefined)return toast('این بخش دیگر وجود ندارد');
+  let newValue;
+  try{
+    if(EDIT_KIND==='object'){newValue=cloneValue(original)||{};EDIT_META.forEach(meta=>{newValue[meta.key]=readEditorValue(meta)});}
+    else if(EDIT_KIND==='array'&&!isMediaPath(EDIT_PATH)){newValue=cloneValue(original)||[];EDIT_META.forEach(meta=>{newValue[meta.index]=readEditorValue(meta)});}
+    else if(!EDIT_META||!EDIT_META.length)return toast('حالت ویرایش نامعتبر است'); else newValue=readEditorValue(EDIT_META[0]);
+  }catch(e){return}
+  try{
+    await api('/api/content',{method:'POST',body:JSON.stringify({action:'update',path:EDIT_PATH.slice(),value:newValue})});
+    toast('✅ تغییرات ذخیره شد و برای همه کاربران فعال شد');
+    if(EDIT_PATH&&EDIT_PATH.length){await loadContentTree(EDIT_PATH[0]);openEdit(EDIT_PATH);}
+  }catch(e){toast(e.message)}
+}
+
+function cancelContentEdit(){leaveEdit();}
+function deleteEditingNode(){if(EDIT_PATH)delItem(EDIT_PATH);}
+
+function updateNewItemFields(){
+  const type=document.getElementById('newItemType').value,isUni=type==='university',isCountry=type==='country';
+  document.getElementById('newItemParentWrap').style.display=isUni?'block':'none';
+  document.getElementById('newItemFlagWrap').style.display=isCountry?'block':'none';
+  // دانشگاه: «اینفو» فقط عکس+کپشن است؛ فیلدِ متنِ اولیه پنهان می‌شود و راهنما نشان داده می‌شود
+  document.getElementById('newItemInfoWrap').style.display=isUni?'none':'block';
+  document.getElementById('newItemUniInfoNote').style.display=isUni?'block':'none';
+  document.getElementById('newItemAutoKeyNote').style.display=isUni?'none':'block';
+  document.getElementById('newItemInfoLabel').textContent=isCountry?'اطلاعات کشور':type==='scholarship'?'توضیحات بورسیه':type==='document'?'متن مدارک':type==='section'?'متن این زیربخش (بعداً هم قابل ویرایش است)':'اطلاعات دانشگاه';
+}
+function showNewItemDialog(){
+  if(!ACTIVE_ROOT)return toast('ابتدا وارد یکی از بخش‌ها شو');
+  if(!canAddHere(VIEW_PATH))return toast('این بخش آیتم جدید نمی‌پذیرد؛ در شاخه‌ی بالاتر اضافه کن');
+  document.getElementById('contentDirView').style.display='none';
+  document.getElementById('contentEditView').style.display='block';
+  document.getElementById('contentEditor').style.display='none';
+  const ni=document.getElementById('contentNewItem');ni.style.display='block';
+  EDIT_PATH=VIEW_PATH.slice();
+  document.getElementById('editorLabel').textContent='➕ افزودن بخش جدید';
+  document.getElementById('editorDeleteBtn').style.display='none';
+  ['newItemKey','newItemParent','newItemName','newItemInfo'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('newItemFlag').value='🌐';
+  const root=ACTIVE_ROOT;
+  // 🧩 داخل «زیربخش‌ها»ی بورسیه: فقط افزودن زیربخش معنا دارد
+  const inSections=root==='scholarships'&&String(VIEW_PATH[VIEW_PATH.length-1])==='sections';
+  const defaultType=inSections?'section':root==='countries'?'country':root==='scholarships'?'scholarship':root==='documents'?'document':root==='universitiesByCountry'?'university':'country';
+  document.getElementById('newItemType').value=defaultType;
+  // وقتی داخل یک کشور هستیم فقط دانشگاه معنا دارد
+  const typeSel=document.getElementById('newItemType');
+  typeSel.disabled=(root==='universitiesByCountry')||inSections;
+  updateNewItemFields();
+  // 🌍 کشور والد: به‌جای تایپ شناسه، از لیستِ کشورها انتخاب می‌شود
+  const psel=document.getElementById('newItemParent');
+  const countries=(CONTENT_DATA&&CONTENT_DATA.countries&&typeof CONTENT_DATA.countries==='object')?CONTENT_DATA.countries:{};
+  psel.innerHTML='<option value="">— انتخاب کشور —</option>'+Object.entries(countries)
+    .filter(([k,v])=>v&&typeof v==='object')
+    .map(([k,v])=>`<option value="${esc(k)}">${esc((v.flag?v.flag+' ':'')+(v.name||k))}</option>`).join('');
+  // 🎓 وقتی داخل یک کشور (یا لیست دانشگاه‌هایش) هستیم، کشور والد مشخص است؛ فیلد انتخاب پنهان می‌شود
+  if(root==='universitiesByCountry'&&VIEW_PATH&&VIEW_PATH[1]){
+    if(!psel.querySelector('option[value="'+VIEW_PATH[1]+'"]'))psel.insertAdjacentHTML('beforeend',`<option value="${esc(VIEW_PATH[1])}">${esc(VIEW_PATH[1])}</option>`);
+    psel.value=VIEW_PATH[1];
+    document.getElementById('newItemParentWrap').style.display='none';
+  }
+  document.getElementById('newItemName').focus();
+  renderCrumb();
+}
+function cancelNewItem(){
+  document.getElementById('contentNewItem').style.display='none';
+  document.getElementById('contentEditor').style.display='block';
+  leaveEdit();
+}
+// 🆔 ساختِ خودکارِ شناسه از روی نام (برای همه‌ی بخش‌ها: کشور، دانشگاه، بورسیه، مدرک):
+//    حروفِ فارسی/عربی به معادلِ لاتین تبدیل می‌شوند، کلمه‌های عمومی
+//    (دانشگاه، University و…) حذف می‌شوند و نتیجه یک شناسه‌ی کوتاهِ معتبر است.
+function slugifyUniName(name){
+  const FA={'ا':'a','آ':'a','أ':'a','إ':'a','ء':'a','ئ':'a','ب':'b','پ':'p','ت':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'gh','ک':'k','ك':'k','گ':'g','ل':'l','م':'m','ن':'n','و':'u','ه':'h','ة':'h','ؤ':'u','ی':'i','ي':'i','‌':'','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  const STOP=new Set(['danshgah','daneshgah','danshkade','daneshkade','azad','eslami','aslami','sanati','dulti','dowlati','dolat','melli','mli','the','university','universita','università','universite','college','institute','of','di','degli','della','del','la','le','da','dos','das']);
+  let out='';
+  for(const ch of String(name||'')){
+    if(FA[ch]!==undefined)out+=FA[ch];
+    else if(/[a-zA-Z0-9]/.test(ch))out+=ch.toLowerCase();
+    else out+='_';
+  }
+  const all=out.split('_').filter(Boolean);
+  const core=all.filter(p=>!STOP.has(p));
+  const use=core.length?core:all;
+  const key=use.join('_').slice(0,48);
+  return key||('item_'+Date.now().toString(36));
+}
+// اگر شناسه‌ی ساخته‌شده تکراری باشد، با شماره‌ی پسوند (2، 3، …) یکتا می‌شود
+function uniqueKeyAt(dictPath,base){
+  const dict=getClientPath(dictPath)||{};
+  let key=base,i=2;
+  while(Object.prototype.hasOwnProperty.call(dict,key)){key=(base+'_'+i).slice(0,52);i++;}
+  return key;
+}
+function uniqueUniKey(countryId,base){return uniqueKeyAt(['universitiesByCountry',countryId,'universities'],base);}
+async function createContentItem(){
+  const type=document.getElementById('newItemType').value;
+  const name=document.getElementById('newItemName').value.trim(),info=document.getElementById('newItemInfo').value,
+    flag=document.getElementById('newItemFlag').value.trim(),parent=document.getElementById('newItemParent').value.trim();
+  // 🆔 برای همه‌ی بخش‌ها شناسه از روی «عنوان نمایشی» خودکار ساخته می‌شود؛ ورودی شناسه حذف شده است
+  if(!name)return toast('«عنوان نمایشی» را وارد کن — شناسه از روی همان ساخته می‌شود');
+  if(type==='university'&&!parent)return toast('کشور والد را انتخاب کن');
+  const dictPath=type==='university'?['universitiesByCountry',parent,'universities']
+    :type==='country'?['countries']:type==='scholarship'?['scholarships']:['documents'];
+  const key=uniqueKeyAt(dictPath,slugifyUniName(name));
+  const root=ACTIVE_ROOT;
+  const body={action:'add_item',item_type:type,key,name,info,flag,country_id:parent};
+  // 🧩 زیربخش بورسیه: والد، همان لیستِ «sections» است که داخلش هستیم
+  if(type==='section')body.parent_path=VIEW_PATH.slice();
+  try{
+    await api('/api/content',{method:'POST',body:JSON.stringify(body)});
+    toast('✅ «'+name+'» اضافه شد — شناسه‌ی خودکار: '+key);
+    // ➕ بعد از افزودن در همان لیست می‌مانیم (پرش به ریشه انجام نمی‌شود)
+    await backToMedia(VIEW_PATH.slice());
+  }catch(e){toast(e.message)}
+}
+
+// فایلِ انتخاب‌شده را فقط نشان می‌دهد (بدون آپلود) و دکمه‌ی «ذخیره و آپلود» را فعال/غیرفعال می‌کند
+function updateMediaFileInfo(){
+  const inp=document.getElementById('contentMediaFile');
+  const info=document.getElementById('contentMediaFileInfo');
+  const btn=document.getElementById('contentMediaSaveBtn');
+  const files=Array.from(inp.files||[]);
+  if(!files.length){
+    if(info){info.textContent='هنوز فایلی انتخاب نشده';info.title='';}
+  }else{
+    // 📱 اسم فایل‌ها کوتاه دیده می‌شود (نامِ اول + تعدادِ بقیه) تا خط در موبایل پهن نشود؛
+    //    نامِ کامل فایل‌ها با نگه‌داشتن ماوس روی همین خط دیده می‌شود.
+    const first=String(files[0].name||'');
+    const short=first.length>28?first.slice(0,28)+'…':first;
+    const more=files.length>1?' (+'+fa(files.length-1)+' فایل دیگر)':'';
+    if(info){info.textContent='✅ '+fa(files.length)+' فایل: '+short+more;info.title=files.map(f=>f.name).join('\n');}
+  }
+  if(btn){btn.disabled=!files.length;btn.textContent=files.length?('💾 ذخیره و آپلود ('+fa(files.length)+' فایل)'):'💾 ذخیره و آپلود';}
+}
+
+async function uploadContentMedia(){
+  if(!EDIT_PATH||!isMediaPath(EDIT_PATH))return toast('ابتدا یک بخش رسانه (عکس/فایل) را باز کن');
+  const inp=document.getElementById('contentMediaFile');
+  const files=Array.from(inp.files||[]);if(!files.length)return toast('اول یک فایل/عکس انتخاب کن');
+  const caption=document.getElementById('contentMediaCaption').value.trim();
+  const mediaType=document.getElementById('contentMediaType').value;
+  const btn=document.getElementById('contentMediaSaveBtn');
+  const box=document.getElementById('contentMediaBox');box.classList.add('uploading-dim');
+  if(btn)btn.disabled=true;
+  try{
+    for(let i=0;i<files.length;i++){
+      const file=files[i];
+      const fd=new FormData();
+      fd.append('path',JSON.stringify(EDIT_PATH));
+      fd.append('file',file,file.name);
+      if(mediaType)fd.append('media_type',mediaType);
+      // کپشن فقط روی اولین فایل گروه گذاشته می‌شود (در آلبوم تلگرام کپشنِ اولین آیتم نمایش داده می‌شود)
+      if(caption&&i===0)fd.append('caption',caption);
+      await api('/api/content/media',{method:'POST',body:fd});
+    }
+    toast('✅ ذخیره شد — عکس و کپشن در بات نمایش داده می‌شود');
+    inp.value='';document.getElementById('contentMediaCaption').value='';
+    updateMediaFileInfo();
+    await backToMedia(EDIT_PATH);
+  }catch(e){toast(e.message)}
+  // 🔄 بعد از پایانِ آپلود (موفق یا ناموفق) وضعیتِ دکمه از روی فایل‌های انتخابی محاسبه می‌شود؛
+  //    قبلاً دکمه بعد از خطا disabled می‌ماند و برای تلاشِ دوباره باید فایل‌ها دوباره انتخاب می‌شدند.
+  finally{box.classList.remove('uploading-dim');updateMediaFileInfo();}
+}
+
+async function delItem(path){
+  if(!confirm('آیا از حذف «'+(path||[]).map((p,i)=>i===0?(CONTENT_ROOT_LABELS[p]||p):p).join(' › ')+'» مطمئنی؟'))return;
+  const root=(path&&path[0])||ACTIVE_ROOT;
+  // حذفِ یک آیتم از لیست رسانه (آخرین کلید عددی) → به همان لیست برگرد؛ حذفِ یک شاخه → ریشه
+  const isMediaItem=Array.isArray(path)&&path.length>=2&&/^\d+$/.test(String(path[path.length-1]));
+  // حذفِ یک دانشگاه (کلیدهای لیستِ دانشگاه‌ها) یا یک زیربخشِ بورسیه → بعد از حذف در همان لیست بمان
+  const isUniItem=(Array.isArray(path)&&path.length===4&&path[0]==='universitiesByCountry'&&path[2]==='universities')
+    ||(Array.isArray(path)&&path.length>=4&&path[0]==='scholarships'&&String(path[path.length-2])==='sections');
+  const parent=(isMediaItem||isUniItem)?path.slice(0,-1):null;
+  try{
+    await api('/api/content',{method:'POST',body:JSON.stringify({action:'remove',path})});
+    toast('🗑 حذف شد');
+    EDIT_PATH=null;
+    if(parent){await backToMedia(parent);}
+    else await loadContentTree(root);
+  }catch(e){toast(e.message)}
+}
+
+document.getElementById('newItemType').addEventListener('change',updateNewItemFields);
+document.getElementById('contentMediaFile').addEventListener('change',updateMediaFileInfo);
+// درگ‌انددراپ فایل روی پنل رسانه: فایل انتخاب می‌شود؛ آپلود با دکمه‌ی «ذخیره و آپلود»
+document.addEventListener('dragover',function(e){if(document.getElementById('contentMediaBox')&&document.getElementById('contentMediaBox').style.display!=='none'){e.preventDefault();}});
+document.addEventListener('drop',function(e){
+  const mb=document.getElementById('contentMediaBox');
+  if(!mb||mb.style.display==='none'||!EDIT_PATH)return;
+  const uniInfo=isUniInfoPath(EDIT_PATH);
+  const files=Array.from(e.dataTransfer&&e.dataTransfer.files||[]).filter(f=>uniInfo?f.type.startsWith('image/'):(f.type.startsWith('image/')||f.type.startsWith('video/')||/\.pdf$|\.docx?$|\.xlsx?$|\.pptx?$/i.test(f.name)));
+  if(!files.length)return;e.preventDefault();
+  const inp=document.getElementById('contentMediaFile');
+  try{
+    const dt=new DataTransfer();files.forEach(f=>dt.items.add(f));inp.files=dt.files;
+    updateMediaFileInfo();
+    toast('📁 '+fa(files.length)+' فایل آماده شد — کپشن را بنویس و «ذخیره و آپلود» را بزن');
+    document.getElementById('contentMediaCaption').focus();
+  }catch(err){toast('کشیدن فایل پشتیبانی نشد؛ از دکمه استفاده کن');}
+});
+
+/* ---------- 🤖 بخش هوش مصنوعی (چند سرویسه + fallback) ---------- */
+let AI_PROVIDERS=[],AI_MODELS=[],AI_MODELS_FOR=null;
+function shortModel(name){return String(name||'').replace(/^models\//,'')}
+function kindLabel(k){return k==='gemini'?'Gemini':'OpenAI-سازگار'}
+function toggleAiKey(){const el=document.getElementById('aiNewKey');el.type=el.type==='password'?'text':'password'}
+function providerById(id){return AI_PROVIDERS.find(p=>p.id===id)}
+async function loadAiConfig(){
+  try{
+    const d=await api('/api/ai/config');
+    AI_PROVIDERS=d.providers||[];
+    document.getElementById('aiMaxImages').value=d.max_images!=null?d.max_images:8;
+    document.getElementById('aiEnabled').checked=!!d.enabled;
+    renderAiProviders();
+    document.getElementById('aiModelsWrap').style.display='none';
+    document.getElementById('aiTestResult').style.display='none';
+    document.getElementById('aiChainResult').style.display='none';
+  }catch(e){toast(e.message)}
+}
+function renderAiProviders(){
+  const el=document.getElementById('aiProviders');
+  el.innerHTML=AI_PROVIDERS.length?AI_PROVIDERS.map((p,i)=>{
+    const pos=i===0?'<span class="badge pip">۱ · اصلی</span>':'<span class="badge">'+fa(i+1)+' · پشتیبان '+fa(i)+'</span>';
+    const up=i>0?`<button class="btn ghost" title="انتقال به بالا (اصلی‌تر شدن)" onclick="moveAiProvider('${p.id}',-1)">⬆️</button>`:'';
+    const down=i<AI_PROVIDERS.length-1?`<button class="btn ghost" title="انتقال به پایین" onclick="moveAiProvider('${p.id}',1)">⬇️</button>`:'';
+    // 🖼 عکس‌خوانی (OCR): چک‌باکس = وضعیتِ مؤثر؛ اگر دستی تنظیم شده باشد دکمه‌ی «خودکار» هم هست
+    const visionAuto=p.vision!==true&&p.vision!==false;
+    const vision=`<label style="margin:0;display:flex;align-items:center;gap:5px;cursor:pointer" title="آیا این سرویس می‌تواند عکس بخواند؟ (OCR/تصویر)">
+      <input type="checkbox" id="aiVision_${p.id}" ${p.vision_effective?'checked':''} onchange="setProviderVision('${p.id}',this.checked)">
+      <span>🖼 عکس‌خوانی (OCR)${visionAuto?' <small class="muted">(خودکار)</small>':''}</span>
+    </label>${visionAuto?'':` <button class="btn ghost" style="padding:2px 8px" title="برگرداندن به تشخیص خودکار" onclick="setProviderVision('${p.id}',null)">↺ خودکار</button>`}`;
+    return `<div class="row" style="flex-wrap:wrap">
+      <span style="flex:1;min-width:230px">
+        ${pos} <b>${esc(p.name)}</b> <small class="muted">(${kindLabel(p.kind)})</small><br>
+        <small class="muted">${esc(p.base_url)}</small><br>
+        <small class="muted">🔑 ${esc(p.api_key_masked||'— بدون کلید')}</small>
+        <span style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <label style="margin:0">مدل:</label>
+          <input id="aiModel_${p.id}" value="${esc(p.model||'')}" placeholder="${p.kind==='gemini'?'gemini-2.5-flash':'gpt-4o-mini'}" style="max-width:230px" autocomplete="off">
+        </span>
+        <span style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap">${vision}</span>
+      </span>
+      <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+        <button class="btn" onclick="testAiProvider('${p.id}')">🧪 تست</button>
+        <button class="btn" onclick="fetchAiModels('${p.id}')">📋 مدل‌ها</button>
+        ${up}${down}
+        <button class="btn danger" onclick="removeAiProvider('${p.id}')">🗑</button>
+      </span>
+    </div>`;
+  }).join(''):'<div class="empty">هنوز سرویسی اضافه نشده — از فرم بالا یکی اضافه کن.</div>';
+}
+/* 🖼 روشن/خاموش کردن دستیِ عکس‌خوانی یک سرویس (null = تشخیص خودکار از روی نوع و اسم مدل) */
+async function setProviderVision(id,val){
+  try{
+    const d=await api('/api/ai/config',{method:'POST',body:JSON.stringify({providers:[{id:id,vision:val}]})});
+    AI_PROVIDERS=(d.config&&d.config.providers)||AI_PROVIDERS;
+    renderAiProviders();
+    toast(val===null?'↺ عکس‌خوانی این سرویس به «خودکار» برگشت':(val?'🖼 عکس‌خوانی (OCR) این سرویس روشن شد':'🖼 عکس‌خوانی (OCR) این سرویس خاموش شد'));
+  }catch(e){toast(e.message);renderAiProviders()}
+}
+async function saveAiConfig(){
+  try{
+    const providers=AI_PROVIDERS.map(p=>{
+      const inp=document.getElementById('aiModel_'+p.id);
+      return {id:p.id,model:inp?shortModel(inp.value):p.model};
+    });
+    const d=await api('/api/ai/config',{method:'POST',body:JSON.stringify({
+      enabled:document.getElementById('aiEnabled').checked,
+      max_images:Number(document.getElementById('aiMaxImages').value||8),
+      providers
+    })});
+    AI_PROVIDERS=(d.config&&d.config.providers)||AI_PROVIDERS;
+    renderAiProviders();
+    toast('✅ تنظیمات هوش مصنوعی ذخیره شد');
+  }catch(e){toast(e.message)}
+}
+function clearNewProviderForm(){
+  document.getElementById('aiNewKey').value='';
+  document.getElementById('aiNewName').value='';
+  document.getElementById('aiNewUrl').value='';
+  document.getElementById('aiNewKind').value='';
+}
+/* جریانِ افزودن — عینِ قبل: تست کلید ⇐ لیست همه‌ی مدل‌های همین کلید ⇐ تست گرفتن ⇐ انتخاب ⇐ ذخیره */
+async function testNewProvider(){
+  const base_url=document.getElementById('aiNewUrl').value.trim();
+  const api_key=document.getElementById('aiNewKey').value.trim();
+  const name=document.getElementById('aiNewName').value.trim();
+  const kind=document.getElementById('aiNewKind').value;
+  if(!api_key){toast('کلید API را وارد کن');return}
+  const r=document.getElementById('aiNewTestResult');
+  const wrap=document.getElementById('aiModelsWrap');
+  r.style.display='block';
+  r.textContent='⏳ در حال بررسی کلید و دریافت مدل‌ها …';
+  wrap.style.display='block';
+  document.getElementById('aiModels').innerHTML='<div class="empty">در حال دریافت مدل‌ها…</div>';
+  try{
+    // ۱) اول همه‌ی مدل‌های همین کلید را بگیر (هنوز چیزی ذخیره نمی‌شود)
+    const d=await api('/api/ai/models',{method:'POST',body:JSON.stringify({base_url,api_key,kind})});
+    if(!d.ok&&d.error==='models_not_supported'){
+      // این سرویس لیست مدل‌ها نمی‌دهد؛ فقط درست بودن کلید را با یک تست واقعی چک کن
+      const t=await api('/api/ai/test',{method:'POST',body:JSON.stringify({base_url,api_key,kind})});
+      if(!t.ok)throw Error(t.detail||t.error||'کلید یا آدرس درست نیست');
+      const add=await api('/api/ai/config',{method:'POST',body:JSON.stringify({add_provider:{name,kind,base_url,api_key}})});
+      AI_PROVIDERS=(add.config&&add.config.providers)||[];
+      renderAiProviders();
+      clearNewProviderForm();
+      wrap.style.display='none';
+      r.textContent='✅ کلید سالم است و سرویس اضافه شد — الان «سرویس اصلی» است.\nاین سرویس لیست مدل‌ها را نمی‌دهد؛ اسم مدل را دستی در کارتِ همین سرویس (بخش سرویس‌ها) بنویس و «ذخیره تنظیمات کلی» را بزن.';
+      toast('✅ سرویس اضافه شد و اصلی است؛ مدل را دستی بنویس');
+      return;
+    }
+    if(!d.ok)throw Error(d.detail||d.error||'خطا در دریافت مدل‌ها');
+    // ۲) کلید سالم است ⇐ سرویس اضافه می‌شود (بالای لیست = اصلی) و قبلی‌ها پشتیبانش می‌شوند
+    const add=await api('/api/ai/config',{method:'POST',body:JSON.stringify({add_provider:{name,kind,base_url,api_key}})});
+    AI_PROVIDERS=(add.config&&add.config.providers)||[];
+    const np=AI_PROVIDERS[0];
+    renderAiProviders();
+    clearNewProviderForm();
+    // ۳) لیست مدل‌های همین کلید — مثل قبل: تست بگیر، انتخاب کن، ذخیره کن
+    AI_MODELS=d.models||[];
+    AI_MODELS_FOR=np?np.id:null;
+    document.getElementById('aiModelsProviderName').textContent=np?('«'+np.name+'»'):'';
+    renderAiModels();
+    r.textContent='✅ کلید سالم است؛ سرویس اضافه شد و الان «سرویس اصلی» است (قبلی‌ها پشتیبانش شدند).\nحالا مدل‌ها را با «🧪 تست» امتحان کن، یکی را «انتخاب» کن و در پایان «ذخیره تنظیمات کلی» را بزن.';
+    toast('✅ '+fa(AI_MODELS.length)+' مدل روی این کلید پیدا شد');
+  }catch(e){
+    wrap.style.display='none';
+    r.textContent='❌ '+e.message+'\n(هیچ سرویسی اضافه نشد؛ کلید یا آدرس را چک کن و دوباره تست بگیر)';
+    toast(e.message);
+  }
+}
+async function testAiProvider(id){
+  const p=providerById(id);if(!p)return;
+  const inp=document.getElementById('aiModel_'+id);
+  const model=inp?shortModel(inp.value):'';
+  const r=document.getElementById('aiTestResult');
+  document.getElementById('aiModelsWrap').style.display='block';
+  r.style.display='block';
+  r.textContent='⏳ در حال تست «'+p.name+'»'+(model?' با مدل '+model:'')+' …';
+  try{
+    const body={provider:id};if(model)body.model=model;
+    const d=await api('/api/ai/test',{method:'POST',body:JSON.stringify(body)});
+    if(d.ok)r.textContent='✅ تست موفق — «'+p.name+'» جواب داد:\n'+d.text;
+    else r.textContent='❌ خطا در «'+p.name+'» ('+(d.error||'')+'):\n'+(d.detail||'');
+  }catch(e){r.textContent='❌ '+e.message}
+}
+async function fetchAiModels(id){
+  const p=providerById(id);if(!p)return;
+  document.getElementById('aiModelsWrap').style.display='block';
+  document.getElementById('aiModelsProviderName').textContent='«'+p.name+'»';
+  document.getElementById('aiModels').innerHTML='<div class="empty">در حال دریافت مدل‌ها…</div>';
+  try{
+    const d=await api('/api/ai/models?provider='+encodeURIComponent(id));
+    if(!d.ok)throw Error(d.detail||d.error||'خطا در دریافت مدل‌ها');
+    AI_MODELS=d.models||[];AI_MODELS_FOR=id;
+    renderAiModels();
+    if(AI_MODELS.length)toast('✅ '+fa(AI_MODELS.length)+' مدل پیدا شد');
+  }catch(e){
+    AI_MODELS=[];
+    document.getElementById('aiModels').innerHTML='<div class="empty">❌ '+esc(e.message)+'</div>';
+    toast(e.message);
+  }
+}
+function renderAiModels(){
+  const p=providerById(AI_MODELS_FOR);
+  const inp=p?document.getElementById('aiModel_'+p.id):null;
+  const cur=p?shortModel((inp&&inp.value)||p.model):'';
+  document.getElementById('aiModelsCount').textContent=fa(AI_MODELS.length)+' مدل';
+  document.getElementById('aiModels').innerHTML=AI_MODELS.length
+    ? AI_MODELS.map(m=>{
+        const mn=shortModel(m.name);
+        return `<div class="row"><span>${esc(m.display_name)}<br><small class="muted">${esc(m.name)}</small></span><span style="display:flex;gap:8px;align-items:center"><button class="btn ghost" onclick="testAiModel('${esc(AI_MODELS_FOR)}','${esc(m.name)}')">🧪 تست</button><button class="btn ${cur===mn?'primary':''}" onclick="pickAiModel('${esc(AI_MODELS_FOR)}','${esc(m.name)}')">${cur===mn?'✓ انتخاب‌شده':'انتخاب'}</button></span></div>`;
+      }).join('')
+    : '<div class="empty">مدلی برای این سرویس پیدا نشد. اسم مدل را دستی در کارت سرویس بنویس و «ذخیره» بزن.</div>';
+}
+async function testAiModel(pid,name){
+  const r=document.getElementById('aiTestResult');
+  r.style.display='block';
+  r.textContent='⏳ در حال تست مدل '+name+' …';
+  try{
+    const d=await api('/api/ai/test',{method:'POST',body:JSON.stringify({provider:pid,model:name})});
+    if(d.ok)r.textContent='✅ تست موفق — پاسخ مدل:\n'+d.text;
+    else r.textContent='❌ خطا ('+(d.error||'')+'):\n'+(d.detail||'');
+  }catch(e){r.textContent='❌ '+e.message}
+}
+async function pickAiModel(pid,name){
+  try{
+    await api('/api/ai/config',{method:'POST',body:JSON.stringify({providers:[{id:pid,model:shortModel(name)}]})});
+    const p=providerById(pid);if(p)p.model=shortModel(name);
+    const inp=document.getElementById('aiModel_'+pid);if(inp)inp.value=shortModel(name);
+    renderAiModels();
+    toast('✅ مدل انتخاب و ذخیره شد — برای این سرویس');
+  }catch(e){toast(e.message)}
+}
+async function moveAiProvider(id,dir){
+  try{
+    const d=await api('/api/ai/config',{method:'POST',body:JSON.stringify({move_provider:{id,dir}})});
+    AI_PROVIDERS=(d.config&&d.config.providers)||AI_PROVIDERS;
+    renderAiProviders();
+  }catch(e){toast(e.message)}
+}
+async function removeAiProvider(id){
+  const p=providerById(id);if(!p)return;
+  if(!confirm('سرویس «'+p.name+'» حذف شود؟'))return;
+  try{
+    const d=await api('/api/ai/config',{method:'POST',body:JSON.stringify({remove_provider:id})});
+    AI_PROVIDERS=(d.config&&d.config.providers)||[];
+    renderAiProviders();
+    toast('🗑 سرویس حذف شد');
+  }catch(e){toast(e.message)}
+}
+async function testAiChain(){
+  const r=document.getElementById('aiChainResult');
+  r.style.display='block';
+  r.textContent='⏳ در حال تست زنجیره‌ی سرویس‌ها (اصلی → پشتیبان‌ها) …';
+  try{
+    const d=await api('/api/ai/test',{method:'POST',body:JSON.stringify({chain:true})});
+    // 🖼 نمایش هر مرحله: OCR موفق ≠ خطا
+    const step=(a)=>a.error==='ocr_ok'
+      ?'🖼 «'+a.provider+'» عکس‌ها را خواند و متنِ استخراج‌شده را به مدلِ اصلی داد.'
+      :(String(a.error||'').startsWith('ocr_failed_')
+        ?'⚠️ OCR روی «'+a.provider+'» شکست خورد: '+a.error
+        :(d.ok?'⚠️':'❌')+' «'+a.provider+'» خطا داد: '+a.error+(a.detail?' — '+String(a.detail).slice(0,120):''));
+    if(d.ok){
+      const steps=(d.attempts||[]);
+      r.textContent='✅ زنجیره جواب داد — پاسخ از سرویسِ «'+(d.used||'?')+'» آمد.'+(steps.length?'\n\nمراحلِ قبل از پاسخ:\n'+steps.map(step).join('\n'):'')+'\n\nپاسخ مدل:\n'+d.text;
+    }else{
+      const lines=(d.attempts||[]).map(step);
+      r.textContent='❌ هیچ سرویسی جواب نداد:\n'+(lines.join('\n')||(d.detail||''));
+    }
+  }catch(e){r.textContent='❌ '+e.message}
+}
+
+
+
+load();
+
+/* ---------- ✨ تم، چک‌لیستِ جای‌خالی‌ها و متن‌های بات ---------- */
+/* 📱 منوی موبایل: scrim واقعی (پس‌زمینه‌ی تیره) + بستنِ منو با لمسِ بیرونِ آن */
+function toggleSide(){const open=side.classList.toggle('open');scrim.classList.toggle('on',open)}
+const scrimEl=document.getElementById('scrim');
+if(scrimEl)scrimEl.onclick=()=>{side.classList.remove('open');scrim.classList.remove('on')};
+const themeBtn=document.getElementById('themeBtn');
+if(themeBtn)themeBtn.onclick=()=>{
+  const cur=document.documentElement.dataset.theme==='light'?'dark':'light';
+  document.documentElement.classList.add('theme-anim');
+  document.documentElement.dataset.theme=cur;
+  setTimeout(()=>document.documentElement.classList.remove('theme-anim'),520);
+  try{localStorage.setItem('af-theme',cur)}catch(e){}
+  toast(cur==='light'?'☀️ تم روشن':'🌙 تم تیره');
+};
+async function loadAudit(){
+  const el=document.getElementById('auditBody');if(!el)return;
+  el.innerHTML='<div class="sk-row"><div class="sk sk-line" style="width:50%"></div><div class="sk sk-line"></div><div class="sk sk-line" style="width:75%"></div></div>';
+  try{
+    const d=await api('/api/content-audit');const a=d.audit||{total:0,groups:[],items:[]};
+    if(!a.total){el.innerHTML='<p class="badge">✅ همه‌ی بخش‌ها پر شده‌اند — جای‌خالیی نمانده.</p>';return}
+    const groups=(a.groups||[]).map(g=>`<span class="badge warn" style="margin-left:6px">${g.label}: ${fa(g.count)}</span>`).join('');
+    const seen=new Set();
+    const rows=(a.items||[]).filter(x=>{const k=x.kind+'|'+x.id+'|'+x.field;if(seen.has(k))return false;seen.add(k);return true}).slice(0,60)
+      .map(x=>`<div class="audit-item"><div><b>${escA(x.label)}</b><small>${escA(x.why)} · مسیر: <code>${escA(x.kind+'.'+x.id+'.'+x.field)}</code></small></div>
+      <button class="mini" onclick="jumpAudit('${escA(x.kind)}','${escA(x.id)}')">✎ ویرایش</button></div>`).join('');
+    el.innerHTML=`<div style="margin-bottom:10px"><span class="badge danger">${fa(a.total)} مورد نیازمند تکمیل</span> ${groups}</div>${rows||''}`;
+  }catch(e){el.innerHTML='<p class="muted">❌ '+escA(e.message)+'</p>'}
+}
+async function jumpAudit(kind,id){
+  const root={country:'countries',scholarship:'scholarships',document:'documents',documentFiles:'documentFiles',university:'universitiesByCountry'}[kind];
+  if(!root)return toast('این مورد از پنل قابل ویرایش نیست');
+  go('content');
+  try{
+    await loadContentTree(root);
+    const idParts=String(id).split('/');
+    // برای دانشگاه مستقیم به شاخه‌ی اطلاعات یا رسانه‌ی موردنظر برو
+    let path;
+    if(kind==='university'){
+      path=['universitiesByCountry',idParts[0],'universities'].concat(idParts.slice(1));
+    }else if(kind==='scholarship'&&idParts.length>1){
+      // 🧩 ممیزیِ زیربخش بورسیه: id = «کلیدبورسیه/بخش[/زیربخش…]» → بین هر سطح «sections» درج می‌شود
+      path=[root,idParts[0]];
+      for(const seg of idParts.slice(1)) path.push('sections',seg);
+    }else if(kind==='documentFiles'){
+      path=[root,id,'files'];
+    }else{
+      path=[root,id];
+    }
+    if(idParts.length>1&&/^(photos|programs)$/.test(idParts[idParts.length-1])){
+      // مثلاً id = italy/padova/programs/master → مستقیم بازش کن
+      path=['universitiesByCountry',idParts[0],'universities',idParts[1]].concat(idParts.slice(2));
+      enterPath(path);
+    }else{
+      enterPath(path);
+    }
+    toast('📂 بخش باز شد');
+  }catch(e){toast('این مورد را دستی باز کن: '+id)}
+}
+async function loadBotProfile(refresh){
+  try{
+    const d=await api('/api/bot-profile'+(refresh?'?r=1':''));const p=d.profile||{};
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||''};
+    set('pfName',p.name);set('pfShort',p.short_description);set('pfDesc',p.description);
+    countDesc();window.BP_DEFAULTS=d.defaults||{};
+  }catch(e){toast(e.message)}
+}
+function countDesc(){const el=document.getElementById('pfDesc'),c=document.getElementById('pfCount');if(el&&c)c.value=el.value.length+' / 512'}
+async function saveBotProfile(){
+  const g=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+  if(!confirm('متن‌های بات روی تلگرام اعمال شود؟'))return;
+  try{
+    const d=await api('/api/bot-profile',{method:'POST',body:JSON.stringify({name:g('pfName'),short_description:g('pfShort'),description:g('pfDesc')})});
+    if(d.ok){toast('✅ ذخیره و روی تلگرام اعمال شد');countDesc()}else toast('⚠️ ذخیره شد ولی اعمال کامل نشد')
+  }catch(e){toast(e.message)}
+}
+const pfDescEl=document.getElementById('pfDesc');if(pfDescEl)pfDescEl.addEventListener('input',countDesc);
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64cad031ae38443',t:'MTc5NjQwNjg2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64cad031ae38443',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64e6a680a4e5a60',t:'MTc5NjQyNTEwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64e6a680a4e5a60',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

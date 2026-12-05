@@ -627,6 +627,7 @@ html{-webkit-text-size-adjust:100%}
         <div id="swView" class="empty">در حال بارگذاری…</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button class="btn" onclick="siteWatchCheckNow()">🔍 بررسی الان</button>
+          <button class="btn" onclick="siteWatchTest()">🧪 تست پیام (فقط مالک)</button>
           <button class="btn" onclick="siteWatchBroadcastNow()">📣 ارسال ظرفیت‌های فعلی به همه</button>
           <button class="btn danger" onclick="siteWatchReset()">🔄 ریست حافظه</button>
         </div>
@@ -1379,6 +1380,11 @@ async function siteWatchBroadcastNow(){
 async function siteWatchReset(){
   if(!confirm('حافظه مانیتور ریست شود؟ (دفعه بعد دوباره به همه خبر می‌دهد)'))return;
   try{const d=await api('/api/sitewatch',{method:'POST',body:JSON.stringify({action:'reset'})});if(d&&d.ok){toast('✅ ریست شد');loadSiteWatch()}else{toast('⚠️ '+(d&&d.error||'خطا'))}}catch(e){toast(e.message)}
+}
+
+async function siteWatchTest(){
+  toast('🧪 در حال ارسال پیام تستی به مالک…');
+  try{const d=await api('/api/sitewatch',{method:'POST',body:JSON.stringify({action:'test'})});if(d&&d.ok){toast('✅ پیام تستی به مالک ارسال شد — تلگرام را چک کن');loadSiteWatch()}else{toast('⚠️ '+(d&&d.error||'خطا'))}}catch(e){toast(e.message)}
 }
 
 // ==================== Content Editor (درختیِ مرحله‌به‌مرحله) ====================
@@ -2440,5 +2446,5 @@ async function saveBotProfile(){
 }
 const pfDescEl=document.getElementById('pfDesc');if(pfDescEl)pfDescEl.addEventListener('input',countDesc);
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64cad031ae38443',t:'MTc5NjQwNjg2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64cad031ae38443',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64e6a680a4e5a60',t:'MTc5NjQyNTEwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64e6a680a4e5a60',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64cad031ae38443',t:'MTc5NjQwNjg2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64cad031ae38443',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
